@@ -81,7 +81,7 @@
         var r = A.readJSON(A.K_RESULTS, [])[+b.getAttribute('data-share')];
         if (!r) return;
         var names = (r.top || []).slice(0, 3).map(function (x) { return name(x.id); });
-        var txt = t('My top three majors on Major Compass: ', 'أفضل ثلاثة تخصصات لي على بوصلة التخصص: ') +
+        var txt = t('My top three majors on Youth Compass: ', 'أفضل ثلاثة تخصصات لي على بوصلة الشباب: ') +
           names.join(t(', ', '، ')) + '. https://saqeralkhalifa.github.io/major-compass/';
         if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); }
         else if (navigator.clipboard) {
