@@ -701,6 +701,20 @@ hr{border-top-color:var(--line);}
    under the finger and look like an answer already chosen. */
 @media (hover:hover) and (pointer:fine){ .opt:hover{border-color:var(--qm-accent);} }
 .opt{-webkit-tap-highlight-color:transparent;}
+.revtype{padding:8px 0 12px; border-bottom:1px solid var(--qm-line);}
+.revtype:last-child{border-bottom:0;}
+.revtype b{display:block; color:var(--qm-head);}
+.revtype p{margin:4px 0 0;}
+.revbox{text-align:center;}
+.revbox .nextpar{margin-bottom:0;}
+@media (prefers-reduced-motion:no-preference){
+  #screen-reveal.active .res-head, #screen-reveal.active .viz-root, #screen-reveal.active .revbox{animation:revin .5s ease both;}
+  #screen-reveal.active .viz-root{animation-delay:.25s;}
+  #screen-reveal.active .revbox{animation-delay:.5s;}
+  @keyframes revin{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+}
+#cardPreview{margin-top:14px;}
+#cardImg{width:100%; max-width:260px; border:1px solid var(--qm-line); border-radius:14px;}
 .opt.selected{background:var(--paper-2); border-color:var(--qm-accent); color:var(--qm-accent);}
 .progress-bar, .bar-track{background:var(--paper-2);}
 .progress-fill, .bar-fill{background:var(--qm-accent);}
@@ -947,6 +961,27 @@ html[lang="ar"] .navbtn{font-size:15px !important}
   </section>
 
   <!-- RESULTS -->
+  <!-- RESULT REVEAL: one screen that names the student's type before the detail -->
+  <section class="screen" id="screen-reveal">
+    <div class="res-head">
+      <p class="kicker" id="v-kicker"></p>
+      <h1 class="serif" id="v-headline"></h1>
+      <p id="v-line"></p>
+    </div>
+    <div class="viz-root" id="v-types"></div>
+    <div class="nextbox revbox">
+      <div class="nextlinks">
+        <button class="btn" id="v-go"></button>
+        <button class="btn secondary" id="v-card"></button>
+      </div>
+      <p class="nextpar" id="v-card-note"></p>
+      <div id="cardPreview" style="display:none">
+        <img id="cardImg" alt="">
+        <p class="nextpar"><a id="cardSave" download="youth-compass-result.png"></a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="screen" id="screen-results">
     <div class="printhead" id="printhead" aria-hidden="true">
       <div class="ph-brand" id="ph-brand"></div>
@@ -1037,6 +1072,7 @@ html[lang="ar"] .navbtn{font-size:15px !important}
     <div class="res-actions">
       <button class="btn secondary" id="retakeBtn"></button>
       <button class="btn secondary" id="printBtn"></button>
+      <button class="btn secondary" id="cardBtn"></button>
       <button class="btn secondary" id="shareBtn"></button>
     </div>
     <p class="disclaimer" id="r-disclaimer"></p>
@@ -1081,6 +1117,18 @@ const UI = {
     likertHint: "How would you feel about doing this? (Ignore money or prestige; the only question is whether you would enjoy it.)",
     puzzleHint: "Puzzle: this one has a right answer. No calculator needed.",
     pickHint: "Choose the answer that fits you best.",
+    revealLine: "These are your two strongest interest types. Your five majors are matched to your whole profile.",
+    revealFlat: "Your answers were close across all six areas, so read this as a first sketch of your interests.",
+    revealGo: "See my five majors →",
+    cardBtn: "Share my result card",
+    cardNote: "The card is made on your phone and shows your type and your three closest majors. Nothing is sent to us.",
+    cardSave: "Save the image",
+    cardKicker: "My type",
+    cardHead: (a)=>a.replace(/^an? /, ""),
+    cardList: "My three closest majors",
+    cardCall: "Find your majors in a few minutes",
+    cardBy: "Dr. Saqer AlKhalifa",
+    cardText: "My Youth Compass result. Find yours: https://saqeralkhalifa.com/major-compass/",
     counSend: "Send to my counselor or teacher",
     counCopied: "Copied. Paste it in a message.",
     counMsg: (list, url)=>"My Youth Compass result. The three majors closest to me:\n" + list + "\n\nI would like to talk about these with you.\nThe quiz: " + url,
@@ -1185,6 +1233,18 @@ const UI = {
     likertHint: "ما شعورك تجاه هذا النشاط؟ (تجاهل المال والمكانة؛ المهم هل تستمتع به؟)",
     puzzleHint: "لغز: لهذا السؤال إجابة صحيحة. لا حاجة إلى آلة حاسبة.",
     pickHint: "اختر الإجابة الأقرب إليك.",
+    revealLine: "هذان أقوى نمطين في اهتماماتك. وتخصصاتك الخمسة مطابقة لملفك كاملًا.",
+    revealFlat: "جاءت إجاباتك متقاربة في المجالات الستة، فاعتبر هذا رسمًا أوليًا لاهتماماتك.",
+    revealGo: "اعرض تخصصاتي الخمسة ←",
+    cardBtn: "شارك بطاقة نتيجتي",
+    cardNote: "تُصنع البطاقة على هاتفك وتعرض نمطك وأقرب ثلاثة تخصصات لك. ولا يُرسل إلينا شيء.",
+    cardSave: "احفظ الصورة",
+    cardKicker: "نمطي",
+    cardHead: (a)=>a,
+    cardList: "أقرب ثلاثة تخصصات لي",
+    cardCall: "اكتشف تخصصاتك في دقائق قليلة",
+    cardBy: "د. صقر بن سلمان آل خليفة",
+    cardText: "نتيجتي في بوصلة الشباب. اكتشف نتيجتك: https://saqeralkhalifa.com/major-compass/",
     counSend: "أرسلها إلى مرشدي أو معلمي",
     counCopied: "تم النسخ. الصقها في رسالة.",
     counMsg: (list, url)=>"نتيجتي في اختبار بوصلة الشباب. أقرب ثلاثة تخصصات لي:\n" + list + "\n\nأود أن أناقشها معك.\nالاختبار: " + url,
@@ -2160,6 +2220,16 @@ function archetype(p, lang){
   return `${DIMS[L1].adjAr} ${DIMS[L2].adjAr === DIMS[L1].adjAr ? "" : DIMS[L2].adjAr}`.trim();
 }
 
+/* one plain line per interest type, shown on the reveal screen */
+const TYPE_LINE = {
+  R:{en:"You like to build, fix and work with real things.", ar:"تحب أن تبني وتصلح وتتعامل مع أشياء حقيقية."},
+  I:{en:"You like to find out how and why things work.", ar:"تحب أن تكتشف كيف تعمل الأشياء ولماذا."},
+  A:{en:"You like to design, write and make new things.", ar:"تحب أن تصمم وتكتب وتبتكر الجديد."},
+  S:{en:"You like to teach, care for and support people.", ar:"تحب أن تعلّم الناس وترعاهم وتساندهم."},
+  E:{en:"You like to lead, persuade and start things.", ar:"تحب أن تقود وتقنع وتبدأ المشاريع."},
+  C:{en:"You like order, detail and getting things exactly right.", ar:"تحب النظام والتفاصيل وإتقان العمل بدقة."}
+};
+
 /* ---------------- UI wiring ---------------- */
 if (typeof document !== "undefined") (function(){
   let lang = "en";
@@ -2447,7 +2517,120 @@ if (typeof document !== "undefined") (function(){
     if(ranked.length) track("top-" + ranked[0].major.id);
     sendResults(p, ranked);
     renderResults(p);
-    show("results");
+    renderReveal(p);
+    show("reveal");
+  }
+
+  /* MCREVEAL: the type is named on its own screen before the detail */
+  function renderReveal(p){
+    const U = UI[lang];
+    $("v-kicker").textContent = U.kicker;
+    $("v-headline").textContent = U.headline(archetype(p, lang));
+    $("v-line").textContent = p.flat ? U.revealFlat : U.revealLine;
+    $("v-types").innerHTML = p.code.slice(0,2).map(L=>
+      `<div class="revtype"><b>${lang==="en" ? DIMS[L].enShort : DIMS[L].arShort}</b><p>${TYPE_LINE[L][lang]}</p></div>`).join("");
+    $("v-go").textContent = U.revealGo;
+    $("v-card").textContent = U.cardBtn;
+    $("cardBtn").textContent = U.cardBtn;
+    $("v-card-note").textContent = U.cardNote;
+    $("cardSave").textContent = U.cardSave;
+    $("cardPreview").style.display = "none";
+    buildCard(p);
+  }
+
+  /* MCCARD: a story sized picture of the result, drawn in the browser. It never leaves the
+     phone unless the student shares it. */
+  let cardFile = null, cardUrl = null;
+  function buildCard(p){
+    cardFile = null;
+    const W = 1080, H = 1920, M = 96;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const ar = lang==="ar";
+    const U = UI[lang];
+    const HEAD = ar ? "'Noto Naskh Arabic', serif" : "Newsreader, Georgia, serif";
+    const HW = ar ? "600 " : "500 ";
+    const BODY = ar ? "'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif" : "'IBM Plex Sans', system-ui, sans-serif";
+    let head = U.cardHead(archetype(p, lang));
+    const top3 = rankMajors(p).slice(0,3).map(r=>r.major.n[lang]);
+    const X0 = ar ? W - M : M;
+    function lines(text, font, maxW){
+      x.font = font;
+      const words = String(text).split(" "); const out = []; let cur = "";
+      words.forEach(w=>{ const t = cur ? cur + " " + w : w; if(x.measureText(t).width > maxW && cur){ out.push(cur); cur = w; } else cur = t; });
+      if(cur) out.push(cur);
+      return out;
+    }
+    function draw(k, dry){
+      x.direction = ar ? "rtl" : "ltr"; x.textAlign = ar ? "right" : "left"; x.textBaseline = "alphabetic";
+      x.fillStyle = "#FBFAF7"; x.fillRect(0,0,W,H);
+      /* the keystone mark: five stones, the center one in teal */
+      const r = 96, cx = ar ? W - M - r - 26 : M + r + 26, cy = 300;
+      x.lineWidth = 51; x.lineCap = "butt";
+      x.strokeStyle = "#2C333D"; x.setLineDash([52.6, 9.6]); x.beginPath(); x.arc(cx, cy, r, Math.PI, 2*Math.PI); x.stroke();
+      x.strokeStyle = "#0E5C57"; x.setLineDash([0, 124.4, 52.6, 640]); x.beginPath(); x.arc(cx, cy, r, Math.PI, 2*Math.PI); x.stroke();
+      x.setLineDash([]);
+      x.fillStyle = "#18202B"; x.font = "500 50px " + BODY;
+      x.fillText(U.sheetBrand, ar ? W - M - 2*r - 90 : M + 2*r + 90, 290);
+      /* the result */
+      x.fillStyle = "#0E5C57"; x.font = "500 46px " + BODY; x.fillText(U.cardKicker, X0, 560);
+      const size = Math.round(132*k), hl = lines(head, HW + size + "px " + HEAD, W - 2*M);
+      x.fillStyle = "#18202B"; x.font = HW + size + "px " + HEAD;
+      let y = 560 + size + Math.round(36*k);
+      hl.forEach(t=>{ x.fillText(t, X0, y); y += Math.round(size * (ar ? 1.5 : 1.14)); });
+      y += Math.round(10*k); x.fillStyle = "#E3DED3"; x.fillRect(M, y, W - 2*M, 3); y += Math.round(96*k);
+      x.fillStyle = "#5B636D"; x.font = "500 42px " + BODY; x.fillText(U.cardList, X0, y); y += Math.round(104*k);
+      top3.forEach((name, i)=>{
+        x.fillStyle = "#0E5C57"; x.font = HW + "64px " + HEAD;
+        x.fillText(ar ? arNum(i+1) : String(i+1), X0, y);
+        x.fillStyle = "#18202B";
+        const nl = lines(name, "500 54px " + BODY, W - 2*M - 100).slice(0,2);
+        nl.forEach((t, k)=>{ x.font = "500 54px " + BODY; x.fillText(t, ar ? X0 - 100 : X0 + 100, y + k*70); });
+        y += 70*nl.length + Math.round(56*k);
+      });
+      if(dry) return y - Math.round(56*k) - 70;
+      /* the invitation */
+      x.fillStyle = "#F2EEE6"; x.fillRect(0, 1560, W, 360);
+      x.fillStyle = "#18202B"; x.font = "500 48px " + BODY; x.fillText(U.cardCall, X0, 1672);
+      x.fillStyle = "#0E5C57"; x.font = "500 44px 'IBM Plex Sans', system-ui, sans-serif";
+      x.direction = "ltr"; x.fillText("saqeralkhalifa.com/major-compass", X0, 1752); x.direction = ar ? "rtl" : "ltr";
+      x.fillStyle = "#5B636D"; x.font = "400 36px " + BODY; x.fillText(U.cardBy, X0, 1832);
+    }
+    head = head.charAt(0).toUpperCase() + head.slice(1);
+    const need = [HW + "124px " + HEAD, "500 54px " + BODY, "400 36px " + BODY, "500 44px 'IBM Plex Sans'"];
+    const sample = ar ? "نتيجتي ١٢٣" : "My result 123";
+    const ready = (document.fonts && document.fonts.load)
+      ? Promise.all(need.map(f=>document.fonts.load(f, sample))).catch(function(){})
+      : Promise.resolve();
+    Promise.race([ready, new Promise(r=>setTimeout(r, 1500))]).then(function(){
+      let k = 1;
+      while(k > 0.62 && draw(k, true) > 1490) k -= 0.06;
+      draw(k, false);
+      c.toBlob(function(b){
+        if(!b) return;
+        try{ cardFile = new File([b], "youth-compass-result.png", {type:"image/png"}); }catch(e){ cardFile = null; }
+        if(cardUrl) URL.revokeObjectURL(cardUrl);
+        cardUrl = URL.createObjectURL(b);
+        $("cardImg").src = cardUrl; $("cardImg").alt = head;
+        $("cardSave").href = cardUrl;
+      }, "image/png");
+    });
+  }
+  async function shareCard(){
+    const U = UI[lang];
+    track("card-share");
+    try{
+      if(cardFile && navigator.canShare && navigator.canShare({files:[cardFile]})){
+        await navigator.share({files:[cardFile], text: U.cardText});
+        return;
+      }
+    }catch(e){ if(e && e.name==="AbortError") return; }
+    /* no share sheet on this device: show the picture so it can be saved */
+    if(cardUrl){
+      show("reveal");
+      $("cardPreview").style.display = "";
+      setTimeout(function(){ try{ $("cardPreview").scrollIntoView({block:"center"}); }catch(e){} }, 200);
+    }
   }
 
   function renderResults(p){
@@ -2633,7 +2816,7 @@ if (typeof document !== "undefined") (function(){
     applyChrome();
     const active = document.querySelector(".screen.active").id;
     if(active==="screen-quiz") renderQuestion();
-    if(active==="screen-results") renderResults(computeProfile(answers));
+    if(active==="screen-results" || active==="screen-reveal"){ const lp = computeProfile(answers); renderResults(lp); renderReveal(lp); }
   });
   $("startBtn").addEventListener("click", ()=>{
     if(!startTime) startTime = Date.now();
@@ -2689,6 +2872,9 @@ if (typeof document !== "undefined") (function(){
       setTimeout(()=>{ b.textContent = U.counSend; }, 3000);
     }catch(e){/* user cancelled */}
   });
+  $("v-go").addEventListener("click", ()=>{ show("results"); });
+  $("v-card").addEventListener("click", shareCard);
+  $("cardBtn").addEventListener("click", shareCard);
   $("printBtn").addEventListener("click", ()=>window.print());
   $("r-al-join").addEventListener("click", ()=>track("alerts-out"));
   $("shareBtn").addEventListener("click", async ()=>{
