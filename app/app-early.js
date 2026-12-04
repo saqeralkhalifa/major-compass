@@ -29,6 +29,7 @@
       puzzles: payload.puzzles,
       years: payload.years,
       avoid: payload.avoid,
+      avoidAll: payload.avoidAll,
       market: payload.market || ''
     };
     // guard against a double-fire writing the same result twice

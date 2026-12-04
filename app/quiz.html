@@ -658,6 +658,20 @@ hr{border-top-color:var(--line);}
    under the finger and look like an answer already chosen. */
 @media (hover:hover) and (pointer:fine){ .opt:hover{border-color:var(--qm-accent);} }
 .opt{-webkit-tap-highlight-color:transparent;}
+.revtype{padding:8px 0 12px; border-bottom:1px solid var(--qm-line);}
+.revtype:last-child{border-bottom:0;}
+.revtype b{display:block; color:var(--qm-head);}
+.revtype p{margin:4px 0 0;}
+.revbox{text-align:center;}
+.revbox .nextpar{margin-bottom:0;}
+@media (prefers-reduced-motion:no-preference){
+  #screen-reveal.active .res-head, #screen-reveal.active .viz-root, #screen-reveal.active .revbox{animation:revin .5s ease both;}
+  #screen-reveal.active .viz-root{animation-delay:.25s;}
+  #screen-reveal.active .revbox{animation-delay:.5s;}
+  @keyframes revin{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+}
+#cardPreview{margin-top:14px;}
+#cardImg{width:100%; max-width:260px; border:1px solid var(--qm-line); border-radius:14px;}
 .opt.selected{background:var(--paper-2); border-color:var(--qm-accent); color:var(--qm-accent);}
 .progress-bar, .bar-track{background:var(--paper-2);}
 .progress-fill, .bar-fill{background:var(--qm-accent);}
@@ -733,6 +747,27 @@ footer.site a{color:var(--accent);}
   </section>
 
   <!-- RESULTS -->
+  <!-- RESULT REVEAL: one screen that names the student's type before the detail -->
+  <section class="screen" id="screen-reveal">
+    <div class="res-head">
+      <p class="kicker" id="v-kicker"></p>
+      <h1 class="serif" id="v-headline"></h1>
+      <p id="v-line"></p>
+    </div>
+    <div class="viz-root" id="v-types"></div>
+    <div class="nextbox revbox">
+      <div class="nextlinks">
+        <button class="btn" id="v-go"></button>
+        <button class="btn secondary" id="v-card"></button>
+      </div>
+      <p class="nextpar" id="v-card-note"></p>
+      <div id="cardPreview" style="display:none">
+        <img id="cardImg" alt="">
+        <p class="nextpar"><a id="cardSave" download="youth-compass-result.png"></a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="screen" id="screen-results">
     <div class="res-head">
       <p class="kicker" id="r-kicker"></p>
@@ -750,6 +785,7 @@ footer.site a{color:var(--accent);}
     <h2 class="majors-title serif" id="r-majors-title"></h2>
     <p class="majors-sub" id="r-majors-sub"></p>
     <div class="nextbox" id="flatbox" style="display:none"><p id="r-flat" style="margin:0"></p></div>
+    <div class="nextbox" id="valuesbox" style="display:none"><h2 id="r-val-title"></h2><p id="r-val-text" style="margin:0"></p></div>
 
     <div class="mktbar">
       <label for="mktSelect" id="r-mkt-label"></label>
@@ -784,6 +820,19 @@ footer.site a{color:var(--accent);}
         <a class="btn secondary" id="r-next-db" href="routes.html" style="display:none"></a>
       </div>
       <p class="nextpar" id="r-next-par"></p>
+      <p class="nextpar" id="r-again"></p>
+    </div>
+
+    <div class="nextbox" id="askbox">
+      <h2 id="r-ask-title"></h2>
+      <ol id="r-ask-list" style="margin:0; padding-inline-start:22px; line-height:1.7"></ol>
+    </div>
+
+    <div class="nextbox" id="bonusbox">
+      <h2 id="r-bonus-title"></h2>
+      <p id="r-bonus-sub"></p>
+      <div class="nextlinks"><button class="btn secondary" id="r-bonus-go"></button></div>
+      <p class="nextpar" id="r-bonus-score"></p>
     </div>
 
     <div class="nextbox" id="parentbox">
@@ -791,14 +840,22 @@ footer.site a{color:var(--accent);}
       <p id="r-par-sub"></p>
       <div class="nextlinks">
         <button class="btn" id="r-par-send"></button>
+        <button class="btn secondary" id="r-coun-send"></button>
         <a class="btn secondary" id="r-par-read" href="parents.html?lang=ar"></a>
       </div>
       <p class="nextpar" id="r-par-note"></p>
     </div>
 
+    <div class="nextbox" id="surebox">
+      <h2 id="r-sure-title"></h2>
+      <div class="nextlinks" id="r-sure-opts"></div>
+      <p class="nextpar" id="r-sure-thanks"></p>
+    </div>
+
     <div class="res-actions">
       <button class="btn secondary" id="retakeBtn"></button>
       <button class="btn secondary" id="printBtn"></button>
+      <button class="btn secondary" id="cardBtn"></button>
       <button class="btn secondary" id="shareBtn"></button>
     </div>
     <p class="disclaimer" id="r-disclaimer"></p>
@@ -823,31 +880,69 @@ function arNum(x){ return String(x).replace(/[0-9]/g, function(d){ return "٠١�
 const UI = {
   en: {
     title: "Youth Compass",
-    sub: "Not sure what to study at university? Answer 34 quick questions and discover the five majors that fit you best.",
+    sub: "Not sure what to study at university? Answer about 30 short questions in a few minutes and see the five majors that fit you best.",
     chip1: "About 8-10 minutes",
-    chip2: "34 questions",
+    chip2: "About 30 questions",
     chip3: "Top 5 majors for you",
     howTitle: "How it works",
-    how1: "Your interests: the activities you would enjoy (there are no wrong answers).",
-    how2: "Your school subjects and strengths.",
-    how3: "A few quick mind puzzles. These ones do have right answers, so do your best.",
-    how4: "What matters to you in a future career.",
+    how1: "A warm up choice, then your interests in three short sets (there are no wrong answers).",
+    how2: "Your school subjects, certificate and track.",
+    how3: "What matters to you in a future job, and what you want to avoid.",
+    how4: "Your results, with an optional puzzle round at the end.",
     start: "Start the assessment",
-    note: "Tip: answer as you really are, rather than how you think you “should” answer. Ignore money and prestige, and imagine all careers pay the same. This is a guidance tool to explore options, not a final verdict.",
+    note: "Tip: answer as you really are, rather than how you think you “should” answer. When you rate the activities, set money and prestige aside, because a later question asks about them. This is a guidance tool to explore options, not a final verdict.",
     refs: "Method and sources: interest questions follow the Holland RIASEC framework used in the U.S. Department of Labor's O*NET program (database 30.3, May 2026). Each major is matched through a six number interest profile, averaged from the occupational interest profiles O*NET publishes (database 30.2) for the occupations that major leads to. Puzzles follow standard aptitude-test formats (numerical, logical, verbal, spatial). Demand indicators are country-specific and draw on each nation's current strategy and labor-market reporting: Bahrain EDB priority sectors and Skills Bahrain reports, Saudi Vision 2030 and 2025-2026 Saudization decisions, We the UAE 2031 and Operation 300bn, Qatar National Vision 2030 and its Third National Development Strategy, Kuwait Vision 2035, Oman Vision 2040 and its Digital Economy Roadmap, plus the World Economic Forum Future of Jobs Report 2025 for the global outlook.",
     back: "← Back",
     next: "Next →",
     whyQ: "Why this question:",
     qOf: (a,b)=>`Question ${a} of ${b}`,
-    sections: ["Your interests","School & strengths","Mind puzzles","What matters to you"],
+    sections: ["Warm up","Your interests","School","What matters to you"],
     likertHint: "How would you feel about doing this? (Ignore money or prestige; the only question is whether you would enjoy it.)",
     puzzleHint: "Puzzle: this one has a right answer. No calculator needed.",
     pickHint: "Choose the answer that fits you best.",
+    revealLine: "These are your two strongest interest types. Your five majors are matched to your whole profile.",
+    revealFlat: "Your answers were close across all six areas, so read this as a first sketch of your interests.",
+    revealGo: "See my five majors →",
+    cardBtn: "Share my result card",
+    cardNote: "The card is made on your phone and shows your type and your three closest majors. Nothing is sent to us.",
+    cardSave: "Save the image",
+    cardKicker: "My type",
+    cardHead: (a)=>a.replace(/^an? /, ""),
+    cardList: "My three closest majors",
+    cardCall: "Find your majors in a few minutes",
+    cardBy: "Dr. Saqer AlKhalifa",
+    cardText: "My Youth Compass result. Find yours: https://saqeralkhalifa.com/major-compass/",
+    counSend: "Send to my counselor or teacher",
+    counCopied: "Copied. Paste it in a message.",
+    counMsg: (list, url)=>"My Youth Compass result. The three majors closest to me:\n" + list + "\n\nI would like to talk about these with you.\nThe quiz: " + url,
+    askTitle: "Three questions to ask someone who works in the field",
+    ask: ["What does an ordinary working day look like for you?","What do you wish you had known before you chose this major?","What would you study if you were starting today?"],
+    sureTitle: "Compared with before the quiz, how clear is your choice of major now?",
+    sure: ["Much clearer","A little clearer","About the same","Less clear"],
+    sureThanks: "Thank you. Your answer helps improve the quiz.",
+    again: "Interests keep forming at your age, so take the quiz again in about six months and compare.",
+    timeLeft: (m)=> m<1 ? "Less than a minute left" : (m===1 ? "About 1 minute left" : `About ${m} minutes left`),
+    cont: "Continue →",
+    readHint: "A quick look at your answers so far.",
+    read1: (a,b)=>`So far you lean toward the ${a} and ${b} types. Six more quick ratings will sharpen the picture.`,
+    read2: (a,b)=>`After twelve ratings your strongest types are ${a} and ${b}. One short question comes next, then the last six ratings.`,
+    read3: (a,b,c)=>`Your interest picture is complete: ${a} first, then ${b}, then ${c}. A few questions about school and what matters to you, and your results are ready.`,
+    multiTwo: "Choose up to two, then press Next.",
+    multiAll: "Choose every one that applies, then press Next.",
+    valTitle: "What you said matters to you",
+    valLine: (v,sec)=>`You chose: ${v.join(" and ")}. ${sec}The quiz matched you on interests and school strengths only, so weigh each major below against these yourself, and ask people who work in the field about them.`,
+    sectorLine: {gov:"You would most like to work in government. ", private:"You would most like to work in a private company. ", own:"You would most like to work in your own business. ", any:""},
+    bonusChip: "Puzzle round",
+    bonusTitle: "Optional: six harder puzzles",
+    bonusSub: "They are for practice and do not change your matches.",
+    bonusGo: "Try the puzzles",
+    bonusAgain: "Try them again",
+    bonusScore: (n,t)=>`You solved ${n} of ${t}.`,
     likert: ["Strongly dislike","Dislike","Not sure","Like","Strongly like"],
     likertEmoji: ["","","","",""],
     kicker: "Your results",
     headline: (arch)=>`You are ${arch}`,
-    resDesc: "Based on your interests, strengths, puzzle performance, and values, here is your personal profile and the university majors that fit it best.",
+    resDesc: "Based on your interests and school strengths, here is your personal profile and the university majors that fit it best.",
     vizTitle: "Your interest profile",
     vizSub: "The six career-interest dimensions (Holland/RIASEC model). Longer bars mean stronger interest.",
     codeLine: (code)=>`Your interest code: <b>${code}</b>, your strongest three dimensions, used to match majors.`,
@@ -902,31 +997,69 @@ const UI = {
   },
   ar: {
     title: "بوصلة الشباب",
-    sub: "محتار ماذا تدرس في الجامعة؟ أجب عن ٣٤ سؤالًا سريعًا واكتشف التخصصات الخمسة الأنسب لك.",
+    sub: "محتار ماذا تدرس في الجامعة؟ أجب عن نحو ٣٠ سؤالًا قصيرًا في دقائق قليلة واكتشف التخصصات الخمسة الأنسب لك.",
     chip1: "حوالي ٨-١٠ دقائق",
-    chip2: "٣٤ سؤالًا",
+    chip2: "نحو ٣٠ سؤالًا",
     chip3: "أفضل ٥ تخصصات لك",
     howTitle: "كيف يعمل الاختبار؟",
-    how1: "اهتماماتك: الأنشطة التي تستمتع بها (لا توجد إجابات خاطئة).",
-    how2: "موادك الدراسية ونقاط قوتك.",
-    how3: "ألغاز ذهنية سريعة، وهذه لها إجابات صحيحة فابذل جهدك.",
-    how4: "ما يهمّك في مستقبلك المهني.",
+    how1: "اختيار تمهيدي، ثم اهتماماتك في ثلاث مجموعات قصيرة (لا توجد إجابات خاطئة).",
+    how2: "موادك الدراسية وشهادتك ومسارك.",
+    how3: "ما يهمّك في وظيفتك المستقبلية، وما تريد تجنّبه.",
+    how4: "نتائجك، مع جولة ألغاز اختيارية في النهاية.",
     start: "ابدأ الاختبار",
-    note: "نصيحة: أجب بصدق، لا كما “يجب” أن تجيب. تجاهل المال والمكانة الاجتماعية، وتخيّل أن كل المهن براتب واحد. هذا الاختبار أداة إرشادية لاستكشاف الخيارات، وليس حكمًا نهائيًا.",
+    note: "نصيحة: أجب بصدق، لا كما “يجب” أن تجيب. عند تقييم الأنشطة ضع المال والمكانة جانبًا، فهناك سؤال لاحق عنهما. هذا الاختبار أداة إرشادية لاستكشاف الخيارات، وليس حكمًا نهائيًا.",
     refs: "المنهجية والمصادر: أسئلة الميول تتبع إطار هولاند RIASEC المستخدم في برنامج O*NET التابع لوزارة العمل الأمريكية (قاعدة البيانات ٣٠٫٣، مايو ٢٠٢٦). ويُطابَق كل تخصص عبر ملف اهتمامات من ستة أرقام، هو متوسط ملفات الاهتمامات المهنية التي ينشرها O*NET (قاعدة البيانات ٣٠٫٢) للمهن التي يقود إليها التخصص. والألغاز تتبع الصيغ المعتمدة في اختبارات القدرات (عددية، منطقية، لغوية، مكانية). ومؤشرات الطلب خاصة بكل دولة وتستند إلى استراتيجيتها الحالية وتقارير سوق العمل فيها: قطاعات الأولوية لدى مجلس التنمية الاقتصادية وتقارير مهارات البحرين، ورؤية السعودية ٢٠٣٠ وقرارات التوطين ٢٠٢٥-٢٠٢٦، ورؤية الإمارات ٢٠٣١ ومشروع ٣٠٠ مليار، ورؤية قطر الوطنية ٢٠٣٠ واستراتيجيتها الثالثة للتنمية، ورؤية الكويت ٢٠٣٥، ورؤية عُمان ٢٠٤٠ وخارطة اقتصادها الرقمي، إضافة إلى تقرير مستقبل الوظائف ٢٠٢٥ للنظرة العالمية.",
     back: "→ رجوع",
     next: "التالي ←",
     whyQ: "لماذا هذا السؤال؟",
     qOf: (a,b)=>`السؤال ${arNum(a)} من ${arNum(b)}`,
-    sections: ["اهتماماتك","دراستك ونقاط قوتك","ألغاز ذهنية","ما يهمّك"],
+    sections: ["تمهيد","اهتماماتك","دراستك","ما يهمّك"],
     likertHint: "ما شعورك تجاه هذا النشاط؟ (تجاهل المال والمكانة؛ المهم هل تستمتع به؟)",
     puzzleHint: "لغز: لهذا السؤال إجابة صحيحة. لا حاجة إلى آلة حاسبة.",
     pickHint: "اختر الإجابة الأقرب إليك.",
+    revealLine: "هذان أقوى نمطين في اهتماماتك. وتخصصاتك الخمسة مطابقة لملفك كاملًا.",
+    revealFlat: "جاءت إجاباتك متقاربة في المجالات الستة، فاعتبر هذا رسمًا أوليًا لاهتماماتك.",
+    revealGo: "اعرض تخصصاتي الخمسة ←",
+    cardBtn: "شارك بطاقة نتيجتي",
+    cardNote: "تُصنع البطاقة على هاتفك وتعرض نمطك وأقرب ثلاثة تخصصات لك. ولا يُرسل إلينا شيء.",
+    cardSave: "احفظ الصورة",
+    cardKicker: "نمطي",
+    cardHead: (a)=>a,
+    cardList: "أقرب ثلاثة تخصصات لي",
+    cardCall: "اكتشف تخصصاتك في دقائق قليلة",
+    cardBy: "د. صقر بن سلمان آل خليفة",
+    cardText: "نتيجتي في بوصلة الشباب. اكتشف نتيجتك: https://saqeralkhalifa.com/major-compass/",
+    counSend: "أرسلها إلى مرشدي أو معلمي",
+    counCopied: "تم النسخ. الصقها في رسالة.",
+    counMsg: (list, url)=>"نتيجتي في اختبار بوصلة الشباب. أقرب ثلاثة تخصصات لي:\n" + list + "\n\nأود أن أناقشها معك.\nالاختبار: " + url,
+    askTitle: "ثلاثة أسئلة تطرحها على من يعمل في المجال",
+    ask: ["كيف يبدو يوم العمل العادي لديك؟","ما الذي تمنيت لو عرفته قبل اختيار هذا التخصص؟","ماذا كنت ستدرس لو بدأت اليوم؟"],
+    sureTitle: "مقارنة بما قبل الاختبار، ما مدى وضوح اختيارك للتخصص الآن؟",
+    sure: ["أوضح بكثير","أوضح قليلًا","كما كان تقريبًا","أقل وضوحًا"],
+    sureThanks: "شكرًا لك. إجابتك تساعد على تحسين الاختبار.",
+    again: "الاهتمامات ما زالت تتشكل في سنّك، فأعد الاختبار بعد نحو ستة أشهر وقارن.",
+    timeLeft: (m)=> m<1 ? "بقي أقل من دقيقة" : (m===1 ? "بقيت دقيقة تقريبًا" : (m===2 ? "بقيت دقيقتان تقريبًا" : `بقيت ${arNum(m)} دقائق تقريبًا`)),
+    cont: "متابعة ←",
+    readHint: "نظرة سريعة على إجاباتك حتى الآن.",
+    read1: (a,b)=>`حتى الآن أقرب نمطين إليك: ${a} و${b}. ستة تقييمات سريعة أخرى توضّح الصورة أكثر.`,
+    read2: (a,b)=>`بعد اثني عشر تقييمًا، أقوى نمطين لديك: ${a} و${b}. يأتي بعد ذلك سؤال قصير واحد، ثم التقييمات الستة الأخيرة.`,
+    read3: (a,b,c)=>`اكتملت صورة اهتماماتك: ${a} أولًا، ثم ${b}، ثم ${c}. بقيت أسئلة قليلة عن دراستك وما يهمّك، ثم تظهر نتائجك.`,
+    multiTwo: "اختر حتى اثنين ثم اضغط التالي.",
+    multiAll: "اختر كل ما ينطبق ثم اضغط التالي.",
+    valTitle: "ما قلت إنه يهمّك",
+    valLine: (v,sec)=>`اخترت: ${v.join(" و")}. ${sec}طابقك الاختبار على الاهتمامات ونقاط القوة الدراسية فقط، فوازن أنت كل تخصص أدناه بهذه الأمور، واسأل عنها العاملين في المجال.`,
+    sectorLine: {gov:"تفضّل العمل في القطاع الحكومي. ", private:"تفضّل العمل في شركة خاصة. ", own:"تفضّل العمل في مشروعك الخاص. ", any:""},
+    bonusChip: "جولة الألغاز",
+    bonusTitle: "اختياري: ستة ألغاز أصعب",
+    bonusSub: "هي للتمرين ولا تغيّر توافقاتك.",
+    bonusGo: "جرّب الألغاز",
+    bonusAgain: "جرّبها مرة أخرى",
+    bonusScore: (n,t)=>`حللت ${arNum(n)} من ${arNum(t)}.`,
     likert: ["أرفضه بشدة","لا يعجبني","لست متأكدًا","يعجبني","أحبه كثيرًا"],
     likertEmoji: ["","","","",""],
     kicker: "نتيجتك",
     headline: (arch)=>`أنت ${arch}`,
-    resDesc: "بناءً على اهتماماتك ونقاط قوتك وأدائك في الألغاز وقيمك، هذا ملفك الشخصي والتخصصات الجامعية الأنسب له.",
+    resDesc: "بناءً على اهتماماتك ونقاط قوتك الدراسية، هذا ملفك الشخصي والتخصصات الجامعية الأنسب له.",
     vizTitle: "ملف اهتماماتك",
     vizSub: "أبعاد الميول المهنية الستة (نموذج هولاند RIASEC)، وكلما طال الشريط زاد اهتمامك.",
     codeLine: (code)=>`رمز اهتماماتك: <b>${code}</b>، وهو أقوى ثلاثة أبعاد لديك، ويُستخدم لمطابقة التخصصات.`,
@@ -1144,7 +1277,7 @@ const WHY_APT = {
    type "mc": options carry weight objects {riasec:{}, vals:{}, apts:{}}
    type "puzzle": options carry correct:true; apt gets +2 for correct
 --------------------------------------------- */
-const QUESTIONS = [
+const OLDQ = [
   /* ===== Section 0: Interests (RIASEC, interleaved R,I,A,S,E,C ×2) ===== */
   {sec:0, type:"likert", dim:"R", t:{en:"Repair a machine or fix a broken electronic device", ar:"تصليح آلة أو إصلاح جهاز إلكتروني معطّل"}},
   {sec:0, type:"likert", dim:"I", t:{en:"Carry out experiments in a science lab", ar:"إجراء تجارب في مختبر علمي"}},
@@ -1297,6 +1430,123 @@ const QUESTIONS = [
     {t:{en:"Physical or outdoor work", ar:"العمل البدني أو الميداني"}, avoid:"physical"},
     {t:{en:"None of these bother me", ar:"لا شيء من هذا يزعجني"}, avoid:"none"}
   ]}
+];
+
+/* ---------------- Stage 3 question set ----------------
+   MCNEXT: about thirty answers. One warm up choice, eighteen interest ratings in three sets
+   of six with a short reading after each set, two more choices, then school, values and
+   limits. Puzzles are an optional round after the results and never change a match.
+   type "likert": rating, 0..4      type "mc": one choice
+   type "multi": several choices    type "read": a reading of the answers so far
+------------------------------------------------------- */
+const NEWLIKERT = [
+  {type:"likert", dim:"R", t:{en:"Look after plants or animals and keep them healthy", ar:"رعاية النباتات أو الحيوانات والحفاظ على صحتها"}},
+  {type:"likert", dim:"I", t:{en:"Read or watch explanations of new discoveries in health, space, or nature", ar:"قراءة أو مشاهدة شروح عن اكتشافات جديدة في الصحة أو الفضاء أو الطبيعة"}},
+  {type:"likert", dim:"A", t:{en:"Play music, act, or perform in front of an audience", ar:"العزف أو التمثيل أو تقديم عرض أمام جمهور"}},
+  {type:"likert", dim:"S", t:{en:"Volunteer to help people in your community", ar:"التطوع لمساعدة الناس في مجتمعك"}},
+  {type:"likert", dim:"E", t:{en:"Lead a team and decide who does what", ar:"قيادة فريق وتوزيع المهام على أعضائه"}},
+  {type:"likert", dim:"C", t:{en:"Check a piece of work until every detail is correct", ar:"مراجعة عمل ما حتى يصبح كل تفصيل فيه صحيحًا"}}
+];
+const SUBJ_APT = [{num:3},{log:2,num:1},{verb:3},{num:1,verb:1},{spat:3},{log:3},{verb:2},{spat:1}];
+const Q_STRONG = {sec:2, type:"multi", max:2, special:"strong",
+  why:{en:"Marks you report for yourself are a better guide to your strengths than a general self-rating, so the quiz uses them to check which majors suit your skills.",
+       ar:"الدرجات التي تذكرها عن نفسك أدق في بيان نقاط قوتك من تقييم عام للذات، ولذلك يعتمدها الاختبار في معرفة التخصصات التي تناسب مهاراتك."},
+  t:{en:"In which two subjects do you get your best marks?", ar:"في أي مادتين تحصل على أفضل درجاتك؟"},
+  opts: OLDQ[12].opts.map(function(o,i){ return {t:o.t, apts:SUBJ_APT[i]}; })};
+const Q_QUAL = {sec:2, type:"mc", special:"qual",
+  why:{en:"Universities in the Gulf set different rules for each certificate, so this lets the entry checker show the rules that apply to you.",
+       ar:"تضع الجامعات الخليجية شروطًا مختلفة لكل شهادة، وهذا يتيح لأداة شروط القبول أن تعرض الشروط التي تنطبق عليك."},
+  t:{en:"Which school certificate are you studying for?", ar:"أي شهادة ثانوية تدرس للحصول عليها؟"},
+  opts:[
+    {id:"national", t:{en:"Gulf national secondary certificate (Tawjihi)", ar:"الثانوية العامة الخليجية (التوجيهي)"}},
+    {id:"british", t:{en:"IGCSE and A-levels", ar:"IGCSE و A-level"}},
+    {id:"ib", t:{en:"International Baccalaureate (IB)", ar:"البكالوريا الدولية (IB)"}},
+    {id:"american", t:{en:"American high school diploma", ar:"الدبلوم الأمريكي"}},
+    {id:"indian", t:{en:"Indian curriculum (CBSE or ICSE)", ar:"المنهج الهندي (CBSE أو ICSE)"}},
+    {id:"other", t:{en:"Another certificate", ar:"شهادة أخرى"}}
+  ]};
+const Q_TRACK = {sec:2, type:"mc", special:"track", onlyNational:true,
+  why:{en:"Some colleges accept one track only, so your track can close a major whatever your marks.",
+       ar:"بعض الكليات تقبل مسارًا واحدًا فقط، ولذلك قد يغلق مسارك تخصصًا مهما كانت درجاتك."},
+  t:{en:"Which track are you in?", ar:"ما مسارك الدراسي؟"},
+  opts:[
+    {id:"science", t:{en:"Science", ar:"العلمي"}},
+    {id:"literary", t:{en:"Literary", ar:"الأدبي"}},
+    {id:"commercial", t:{en:"Commercial", ar:"التجاري"}},
+    {id:"technical", t:{en:"Technical or vocational", ar:"التقني أو المهني"}},
+    {id:"none", t:{en:"My school has no tracks, or I am not sure", ar:"مدرستي بلا مسارات، أو لست متأكدًا"}}
+  ]};
+const Q_RESULT = {sec:2, type:"mc", special:"result", onlyNational:true,
+  why:{en:"A range is enough. It gives the entry checker a realistic starting point, and it does not change your matches.",
+       ar:"يكفي ذكر النطاق. فهو يعطي أداة شروط القبول نقطة بداية واقعية، ولا يغيّر توافقاتك."},
+  t:{en:"What is your overall average so far?", ar:"ما معدلك العام حتى الآن؟"},
+  opts:[
+    {id:"95", t:{en:"95% or above", ar:"٩٥٪ فأعلى"}},
+    {id:"90", t:{en:"90% to 94%", ar:"من ٩٠٪ إلى ٩٤٪"}},
+    {id:"80", t:{en:"80% to 89%", ar:"من ٨٠٪ إلى ٨٩٪"}},
+    {id:"70", t:{en:"70% to 79%", ar:"من ٧٠٪ إلى ٧٩٪"}},
+    {id:"60", t:{en:"Below 70%", ar:"أقل من ٧٠٪"}},
+    {id:"na", t:{en:"I would rather not say", ar:"أفضّل عدم الذكر"}}
+  ]};
+const Q_VALUES = {sec:3, type:"multi", max:2, special:"values",
+  why:{en:"The quiz matches majors on interests and school strengths. What you choose here is shown beside your results, so you can weigh each major against it yourself.",
+       ar:"يطابق الاختبار التخصصات على الاهتمامات ونقاط القوة الدراسية. وما تختاره هنا يظهر بجانب نتائجك لتوازن به كل تخصص بنفسك."},
+  t:{en:"Which two of these matter most to you in a future job?", ar:"أي اثنين من هذه الأمور أهم لديك في وظيفتك المستقبلية؟"},
+  opts:[
+    {id:"security", t:{en:"A stable job with a steady income", ar:"وظيفة مستقرة بدخل ثابت"}},
+    {id:"income", t:{en:"A high income", ar:"دخل مرتفع"}},
+    {id:"helping", t:{en:"Work that helps other people", ar:"عمل ينفع الآخرين"}},
+    {id:"independence", t:{en:"Freedom to run things my own way", ar:"حرية إدارة عملي بطريقتي"}},
+    {id:"standing", t:{en:"A career my family is proud of", ar:"مهنة تفخر بها عائلتي"}},
+    {id:"home", t:{en:"Working close to home", ar:"العمل قريبًا من أهلي وبلدي"}},
+    {id:"balance", t:{en:"Time for family and life outside work", ar:"وقت للعائلة والحياة خارج العمل"}}
+  ]};
+const Q_SECTOR = {sec:3, type:"mc", special:"sector",
+  why:{en:"Your answer is shown beside your results and helps you ask better questions about each major.",
+       ar:"تظهر إجابتك بجانب نتائجك وتساعدك على طرح أسئلة أدق عن كل تخصص."},
+  t:{en:"Where would you most like to work?", ar:"أين تفضّل أن تعمل؟"},
+  opts:[
+    {id:"gov", t:{en:"In government", ar:"في القطاع الحكومي"}},
+    {id:"private", t:{en:"In a private company", ar:"في شركة خاصة"}},
+    {id:"own", t:{en:"In my own business", ar:"في مشروعي الخاص"}},
+    {id:"any", t:{en:"I have no preference yet", ar:"لا تفضيل لدي حتى الآن"}}
+  ]};
+const Q_AVOID = {sec:3, type:"multi", max:5, special:"avoid", noneLast:true,
+  why:OLDQ[33].why,
+  t:{en:"Which of these would you want to avoid in your daily work? Choose every one that applies.", ar:"أيّ من هذه تريد تجنّبه في عملك اليومي؟ اختر كل ما ينطبق."},
+  opts:OLDQ[33].opts};
+const withSec = function(q, sec){ return Object.assign({}, q, {sec:sec}); };
+const QUESTIONS = [withSec(OLDQ[30],0)]
+  .concat(OLDQ.slice(0,6).map(function(q){ return withSec(q,1); }))
+  .concat([{sec:1, type:"read", step:1}])
+  .concat(OLDQ.slice(6,12).map(function(q){ return withSec(q,1); }))
+  .concat([{sec:1, type:"read", step:2}, withSec(OLDQ[14],1)])
+  .concat(NEWLIKERT.map(function(q){ return withSec(q,1); }))
+  .concat([{sec:1, type:"read", step:3}, withSec(OLDQ[31],1), withSec(OLDQ[12],2),
+           Q_STRONG, Q_QUAL, Q_TRACK, Q_RESULT, Q_VALUES, Q_SECTOR, withSec(OLDQ[32],3), Q_AVOID]);
+
+/* MCREACH: where each part of the quiz begins, found from the questions themselves */
+const REACH = {
+  set2: QUESTIONS.findIndex(function(q){ return q.type==="read" && q.step===1; }) + 1,
+  set3: QUESTIONS.findIndex(function(q){ return q.type==="read" && q.step===2; }) + 2,
+  school: QUESTIONS.findIndex(function(q){ return q.type==="read" && q.step===3; }) + 2,
+  values: QUESTIONS.indexOf(Q_VALUES)
+};
+
+/* MCBONUS: six harder puzzles offered after the results. They are practice only. */
+const BONUS = [
+  {t:{en:"A shop raises a price by 20%, then cuts the new price by 20%. Compared with the original, the final price is…", ar:"رفع متجر سعرًا بنسبة ٢٠٪، ثم خفّض السعر الجديد بنسبة ٢٠٪. مقارنة بالسعر الأصلي، السعر النهائي…"},
+   opts:[{t:{en:"The same", ar:"مساوٍ له"}},{t:{en:"4% lower", ar:"أقل بنسبة ٤٪"}, correct:true},{t:{en:"4% higher", ar:"أعلى بنسبة ٤٪"}},{t:{en:"2% lower", ar:"أقل بنسبة ٢٪"}}]},
+  {t:{en:"Three identical pumps fill a tank in 6 hours. How long do four of the same pumps take?", ar:"ثلاث مضخات متماثلة تملأ خزانًا في ٦ ساعات. كم تحتاج أربع مضخات من النوع نفسه؟"},
+   opts:[{t:{en:"4 hours", ar:"٤ ساعات"}},{t:{en:"4.5 hours", ar:"٤٫٥ ساعات"}, correct:true},{t:{en:"5 hours", ar:"٥ ساعات"}},{t:{en:"8 hours", ar:"٨ ساعات"}}]},
+  {t:{en:"What comes next in this series? 3, 6, 11, 18, 27, …", ar:"ما العدد التالي في هذه السلسلة؟ ٣، ٦، ١١، ١٨، ٢٧، …"},
+   opts:[{t:{en:"36", ar:"٣٦"}},{t:{en:"38", ar:"٣٨"}, correct:true},{t:{en:"39", ar:"٣٩"}},{t:{en:"41", ar:"٤١"}}]},
+  {t:{en:"If it rains, the match is cancelled. The match was not cancelled. Which statement MUST be true?", ar:"إذا هطل المطر أُلغيت المباراة. المباراة لم تُلغَ. أي عبارة صحيحة بالضرورة؟"},
+   opts:[{t:{en:"It rained", ar:"هطل المطر"}},{t:{en:"It did not rain", ar:"لم يهطل المطر"}, correct:true},{t:{en:"The match was moved indoors", ar:"نُقلت المباراة إلى صالة مغلقة"}},{t:{en:"Nothing can be concluded", ar:"لا يمكن استنتاج شيء"}}]},
+  {t:{en:"Architect is to building as composer is to …", ar:"المعماري للمبنى كما الملحّن لـ…"},
+   opts:[{t:{en:"Orchestra", ar:"الفرقة الموسيقية"}},{t:{en:"Symphony", ar:"السيمفونية"}, correct:true},{t:{en:"Piano", ar:"البيانو"}},{t:{en:"Concert hall", ar:"قاعة الحفلات"}}]},
+  {t:{en:"A cube is painted on all six faces, then cut into 27 equal small cubes. How many small cubes have paint on exactly two faces?", ar:"مكعب طُليت أوجهه الستة كلها، ثم قُطّع إلى ٢٧ مكعبًا صغيرًا متساويًا. كم مكعبًا صغيرًا عليه طلاء على وجهين بالضبط؟"},
+   opts:[{t:{en:"6", ar:"٦"}},{t:{en:"8", ar:"٨"}},{t:{en:"12", ar:"١٢"}, correct:true},{t:{en:"18", ar:"١٨"}}]}
 ];
 
 /* ---------------- Majors database (Bahrain/GCC-grounded) ----------------
@@ -1574,27 +1824,45 @@ const MAJOR_P = {
   quantsurv:[4.62,3.49,1.35,1.82,4.18,5.55]
 };
 
+function isSkipped(q, answers){
+  if(!q.onlyNational) return false;
+  const qi = QUESTIONS.indexOf(Q_QUAL);
+  const a = answers[qi];
+  return a == null || Q_QUAL.opts[a].id !== "national";
+}
 function computeProfile(answers){
-  // answers: array (same length as QUESTIONS) of selected option indexes (0-based)
+  // answers: one entry per question. A number for a rating or a single choice,
+  // an array of numbers for a multiple choice, true for a reading screen.
   const riasec = {R:0,I:0,A:0,S:0,E:0,C:0};
   const vals = {helping:0,building:0,analyzing:0,leading:0,creating:0,structure:0};
   const aptSelf = {num:0,verb:0,log:0,spat:0};
-  const aptTest = {num:0,verb:0,log:0,spat:0};
   const lk = {R:0,I:0,A:0,S:0,E:0,C:0};
-  let years = "any", avoid = "none";
+  let years = "any", qual = "", track = "", result = "", sector = "";
+  const avoidAll = [], values = [];
+  let items = "";
 
   QUESTIONS.forEach((q,i)=>{
     const a = answers[i];
-    if(a==null) return;
+    if(a==null || q.type==="read" || isSkipped(q, answers)) return;
     if(q.type==="likert"){
-      riasec[q.dim] += 1.5 * a; // rating items, 0..4 each, weighted 1.5
+      riasec[q.dim] += 1.5 * a;
       lk[q.dim] += a;
-    } else if(q.type==="puzzle"){
-      if(q.opts[a] && q.opts[a].correct) aptTest[q.apt] += 1;
-    } else { // mc
+      items += a;
+    } else if(q.type==="multi"){
+      const picked = Array.isArray(a) ? a : [];
+      picked.forEach(k=>{
+        const o = q.opts[k]; if(!o) return;
+        if(q.special==="strong" && o.apts) for(const x in o.apts) aptSelf[x] += o.apts[x];
+        if(q.special==="values") values.push(o.id);
+        if(q.special==="avoid" && o.avoid && o.avoid!=="none") avoidAll.push(o.avoid);
+      });
+    } else {
       const opt = q.opts[a]; if(!opt) return;
       if(q.special==="years"){ years = opt.years; return; }
-      if(q.special==="avoid"){ avoid = opt.avoid; return; }
+      if(q.special==="qual"){ qual = opt.id; return; }
+      if(q.special==="track"){ track = opt.id; return; }
+      if(q.special==="result"){ result = opt.id; return; }
+      if(q.special==="sector"){ sector = opt.id; return; }
       const w = opt.w || {};
       /* MCCAP: no single answer may move one interest area by more than two points */
       if(w.riasec) for(const k in w.riasec) riasec[k] += Math.max(-2, Math.min(2, w.riasec[k]));
@@ -1603,7 +1871,6 @@ function computeProfile(answers){
     }
   });
 
-  // clamp negatives, then normalize each family to 0..1 relative to its own max
   const norm = (obj)=>{
     const out = {};
     let max = 0;
@@ -1613,30 +1880,23 @@ function computeProfile(answers){
   };
   const riasecN = norm(riasec);
 
-  // aptitude = 40% self-rating (0..3+subject bonus) + 60% puzzle performance (0..2)
+  /* strengths come from the favorite subject and the two subjects with the best marks */
   const apt = {};
-  for(const k in aptSelf){
-    const self = Math.max(0, Math.min(aptSelf[k],4)) / 4;
-    const test = aptTest[k] / 2;
-    apt[k] = 0.4*self + 0.6*test;
-  }
-  // relative-normalize aptitudes too (profile, not absolute)
-  let aMax = Math.max(apt.num, apt.verb, apt.log, apt.spat);
+  for(const k in aptSelf) apt[k] = Math.max(0, Math.min(aptSelf[k], 5)) / 5;
+  const aMax = Math.max(apt.num, apt.verb, apt.log, apt.spat);
   const aptN = {};
   for(const k in apt) aptN[k] = aMax>0 ? apt[k]/aMax : 0.5;
 
   const valsN = norm(vals);
-
-  // Holland code: top-3 letters by raw riasec
   const code = Object.keys(riasec).sort((x,y)=>riasec[y]-riasec[x]).slice(0,3);
 
-  const puzzles = aptTest.num + aptTest.verb + aptTest.log + aptTest.spat;
-  /* MCFLAT: when all six interest areas are rated within two points of each other the
-     profile cannot separate majors, and the results page says so. */
+  /* MCFLAT: with three ratings per area, a profile is flat when all six areas sit within three points */
   const lv = Object.keys(lk).map(k=>lk[k]);
-  const flat = (Math.max.apply(null,lv) - Math.min.apply(null,lv)) <= 2;
+  const flat = (Math.max.apply(null,lv) - Math.min.apply(null,lv)) <= 3;
   const iv = RK.map(k=>riasec[k]);
-  return {riasec, riasecN, vals: valsN, apt: aptN, aptRaw: apt, code, years, avoid, puzzles, flat, iv};
+  return {riasec, riasecN, vals: valsN, apt: aptN, aptRaw: apt, code, years,
+          avoid: avoidAll.length ? avoidAll[0] : "none", avoidAll, qual, track, result, values, sector,
+          items, puzzles: null, flat, iv};
 }
 
 const RK = ["R","I","A","S","E","C"];
@@ -1686,7 +1946,7 @@ function scoreMajor(m, p){
     else if(p.years==="medium") score *= 0.8;
   }
   // dealbreaker
-  if(m.avoidHit && p.avoid!=="none" && m.avoidHit[p.avoid]!=null) score *= m.avoidHit[p.avoid];
+  if(m.avoidHit && p.avoidAll) p.avoidAll.forEach(function(d){ if(m.avoidHit[d]!=null) score *= m.avoidHit[d]; });
 
   return Math.max(0, Math.min(1, score));
 }
@@ -1741,6 +2001,16 @@ function archetype(p, lang){
   if(lang==="en") return `${DIMS[L1].adjEn} ${DIMS[L2].enShort}`;
   return `${DIMS[L1].adjAr} ${DIMS[L2].adjAr === DIMS[L1].adjAr ? "" : DIMS[L2].adjAr}`.trim();
 }
+
+/* one plain line per interest type, shown on the reveal screen */
+const TYPE_LINE = {
+  R:{en:"You like to build, fix and work with real things.", ar:"تحب أن تبني وتصلح وتتعامل مع أشياء حقيقية."},
+  I:{en:"You like to find out how and why things work.", ar:"تحب أن تكتشف كيف تعمل الأشياء ولماذا."},
+  A:{en:"You like to design, write and make new things.", ar:"تحب أن تصمم وتكتب وتبتكر الجديد."},
+  S:{en:"You like to teach, care for and support people.", ar:"تحب أن تعلّم الناس وترعاهم وتساندهم."},
+  E:{en:"You like to lead, persuade and start things.", ar:"تحب أن تقود وتقنع وتبدأ المشاريع."},
+  C:{en:"You like order, detail and getting things exactly right.", ar:"تحب النظام والتفاصيل وإتقان العمل بدقة."}
+};
 
 /* ---------------- UI wiring ---------------- */
 if (typeof document !== "undefined") (function(){
@@ -1853,8 +2123,10 @@ if (typeof document !== "undefined") (function(){
         code: p.code.join(""),
         top: ranked.map(r=>({id: r.major.id, pct: r.pct, fit: r.fit, band: r.band})),
         flat: p.flat ? 1 : 0,
-        ver: "s2",
-        puzzles: p.puzzles,
+        ver: "s3",
+        items: p.items,
+        qual: p.qual, track: p.track, result: p.result,
+        values: p.values, sector: p.sector, avoidAll: p.avoidAll,
         years: p.years,
         avoid: p.avoid,
         market: market || "",
@@ -1920,46 +2192,144 @@ if (typeof document !== "undefined") (function(){
     if(z && z.getBoundingClientRect().top < 0) jumpTop();
   }
 
-  function renderQuestion(){
+  /* MCTIME: progress is measured in expected seconds, so the bar moves fastest through the quick ratings */
+  const QW = {likert:5, mc:12, multi:15, read:5};
+  function secondsFrom(i){
+    let t = 0;
+    for(let k=i;k<QUESTIONS.length;k++){ if(!isSkipped(QUESTIONS[k], answers)) t += QW[QUESTIONS[k].type]; }
+    return t;
+  }
+  const bonus = {on:false, i:0, right:0, done:false};
+
+  function typeNames(n){
+    const p = computeProfile(answers);
+    return p.code.slice(0,n).map(L=> lang==="en" ? DIMS[L].enShort : DIMS[L].arShort);
+  }
+
+  function renderBonus(){
     const U = UI[lang];
-    const q = QUESTIONS[current];
-    $("sectionChip").textContent = U.sections[q.sec];
-    if(current===12) track("reach-school");
-    else if(current===20) track("reach-puzzles");
-    else if(current===28) track("reach-values");
-    $("qCounter").textContent = U.qOf(current+1, QUESTIONS.length);
-    $("barFill").style.width = ((current)/QUESTIONS.length*100) + "%";
-    $("qHint").textContent = q.type==="likert" ? U.likertHint : (q.type==="puzzle" ? U.puzzleHint : U.pickHint);
+    const q = BONUS[bonus.i];
+    $("sectionChip").textContent = U.bonusChip;
+    $("qCounter").textContent = lang==="ar" ? arNum(bonus.i+1) + " / " + arNum(BONUS.length) : (bonus.i+1) + " / " + BONUS.length;
+    $("barFill").style.width = (bonus.i/BONUS.length*100) + "%";
+    $("qHint").textContent = U.puzzleHint;
     $("qText").textContent = q.t[lang];
-    const box = $("optsBox");
-    box.innerHTML = "";
-    const opts = q.type==="likert"
-      ? U.likert.map((label,i)=>({label, emoji:U.likertEmoji[i]}))
-      : q.opts.map(o=>({label:o.t[lang]}));
-    opts.forEach((o,i)=>{
+    $("qWhy").style.display = "none";
+    const box = $("optsBox"); box.innerHTML = "";
+    q.opts.forEach((o)=>{
       const b = document.createElement("button");
-      b.type = "button";
-      b.className = "opt" + (answers[current]===i ? " selected" : "");
-      b.innerHTML = (o.emoji?`<span class="emoji">${o.emoji}</span>`:"") + `<span>${o.label}</span>`;
+      b.type = "button"; b.className = "opt";
+      b.innerHTML = `<span>${o.t[lang]}</span>`;
       b.addEventListener("click", ()=>{
-        answers[current] = i;
-        box.querySelectorAll(".opt").forEach(el=>el.classList.remove("selected"));
+        if(o.correct) bonus.right++;
         b.classList.add("selected");
-        $("nextBtn").classList.remove("hidden");
         setTimeout(()=>{
-          if(current < QUESTIONS.length-1){ current++; renderQuestion(); toTopOfQuestion(); }
-          else finish();
+          if(bonus.i < BONUS.length-1){ bonus.i++; renderBonus(); toTopOfQuestion(); }
+          else { bonus.on = false; bonus.done = true; show("results"); renderResults(computeProfile(answers)); }
         }, 260);
       });
       box.appendChild(b);
     });
-    const why = q.why ? q.why[lang]
-      : q.type==="likert" ? WHY_DIM[q.dim][lang]
-      : q.type==="puzzle" ? WHY_APT[q.apt][lang] : "";
+    $("backBtn").classList.add("hidden");
+    $("nextBtn").classList.add("hidden");
+  }
+
+  function goNext(){
+    let n = current + 1;
+    while(n < QUESTIONS.length && isSkipped(QUESTIONS[n], answers)) n++;
+    if(n >= QUESTIONS.length){ finish(); return; }
+    /* MCREACH: one event as each part of the quiz begins */
+    if(n === REACH.set2) track("reach-set2");
+    else if(n === REACH.set3) track("reach-set3");
+    else if(n === REACH.school) track("reach-school");
+    else if(n === REACH.values) track("reach-values");
+    current = n; renderQuestion(); toTopOfQuestion();
+  }
+  function goBack(){
+    let n = current - 1;
+    while(n >= 0 && isSkipped(QUESTIONS[n], answers)) n--;
+    if(n < 0) return;
+    current = n; renderQuestion(); toTopOfQuestion();
+  }
+
+  function renderQuestion(){
+    if(bonus.on){ renderBonus(); return; }
+    const U = UI[lang];
+    const q = QUESTIONS[current];
+    $("sectionChip").textContent = U.sections[q.sec];
+    const total = secondsFrom(0), left = secondsFrom(current);
+    const mins = Math.round(left/60);
+    $("qCounter").textContent = U.timeLeft(mins);
+    $("barFill").style.width = ((total-left)/total*100) + "%";
+    const box = $("optsBox");
+    box.innerHTML = "";
+    $("nextBtn").textContent = U.next;
+
+    if(q.type==="read"){
+      const names = typeNames(3);
+      $("qHint").textContent = U.readHint;
+      $("qText").textContent = q.step===1 ? U.read1(names[0], names[1])
+        : (q.step===2 ? U.read2(names[0], names[1]) : U.read3(names[0], names[1], names[2]));
+      $("qWhy").style.display = "none";
+      answers[current] = true;
+      $("nextBtn").textContent = U.cont;
+      $("backBtn").classList.toggle("hidden", current===0);
+      $("nextBtn").classList.remove("hidden");
+      return;
+    }
+
+    $("qHint").textContent = q.type==="likert" ? U.likertHint
+      : (q.type==="multi" ? (q.special==="avoid" ? U.multiAll : U.multiTwo) : U.pickHint);
+    $("qText").textContent = q.t[lang];
+    const opts = q.type==="likert"
+      ? U.likert.map((label)=>({label}))
+      : q.opts.map(o=>({label:o.t[lang]}));
+
+    if(q.type==="multi"){
+      if(!Array.isArray(answers[current])) answers[current] = [];
+      const picked = answers[current];
+      const noneIdx = q.noneLast ? q.opts.length-1 : -1;
+      opts.forEach((o,i)=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (picked.indexOf(i)!==-1 ? " selected" : "");
+        b.setAttribute("aria-pressed", picked.indexOf(i)!==-1 ? "true" : "false");
+        b.innerHTML = `<span>${o.label}</span>`;
+        b.addEventListener("click", ()=>{
+          const at = picked.indexOf(i);
+          if(at!==-1){ picked.splice(at,1); }
+          else if(i===noneIdx){ picked.length = 0; picked.push(i); }
+          else {
+            const n0 = picked.indexOf(noneIdx); if(n0!==-1) picked.splice(n0,1);
+            if(picked.length >= q.max) picked.shift();
+            picked.push(i);
+          }
+          renderQuestion();
+        });
+        box.appendChild(b);
+      });
+      $("nextBtn").classList.toggle("hidden", picked.length===0);
+    } else {
+      opts.forEach((o,i)=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (answers[current]===i ? " selected" : "");
+        b.innerHTML = `<span>${o.label}</span>`;
+        b.addEventListener("click", ()=>{
+          answers[current] = i;
+          box.querySelectorAll(".opt").forEach(el=>el.classList.remove("selected"));
+          b.classList.add("selected");
+          $("nextBtn").classList.remove("hidden");
+          setTimeout(goNext, 260);
+        });
+        box.appendChild(b);
+      });
+      $("nextBtn").classList.toggle("hidden", answers[current]==null);
+    }
+    const why = q.why ? q.why[lang] : (q.type==="likert" ? WHY_DIM[q.dim][lang] : "");
     $("qWhy").innerHTML = why ? `<b>${U.whyQ}</b> ${why}` : "";
     $("qWhy").style.display = why ? "" : "none";
     $("backBtn").classList.toggle("hidden", current===0);
-    $("nextBtn").classList.toggle("hidden", answers[current]==null);
   }
 
   function finish(){
@@ -1968,10 +2338,122 @@ if (typeof document !== "undefined") (function(){
     track("complete");
     track("lang-" + lang);
     if(ranked.length) track("top-" + ranked[0].major.id);
-    lastRanked = ranked;
     sendResults(p, ranked);
     renderResults(p);
-    show("results");
+    renderReveal(p);
+    show("reveal");
+  }
+
+  /* MCREVEAL: the type is named on its own screen before the detail */
+  function renderReveal(p){
+    const U = UI[lang];
+    $("v-kicker").textContent = U.kicker;
+    $("v-headline").textContent = U.headline(archetype(p, lang));
+    $("v-line").textContent = p.flat ? U.revealFlat : U.revealLine;
+    $("v-types").innerHTML = p.code.slice(0,2).map(L=>
+      `<div class="revtype"><b>${lang==="en" ? DIMS[L].enShort : DIMS[L].arShort}</b><p>${TYPE_LINE[L][lang]}</p></div>`).join("");
+    $("v-go").textContent = U.revealGo;
+    $("v-card").textContent = U.cardBtn;
+    $("cardBtn").textContent = U.cardBtn;
+    $("v-card-note").textContent = U.cardNote;
+    $("cardSave").textContent = U.cardSave;
+    $("cardPreview").style.display = "none";
+    buildCard(p);
+  }
+
+  /* MCCARD: a story sized picture of the result, drawn in the browser. It never leaves the
+     phone unless the student shares it. */
+  let cardFile = null, cardUrl = null;
+  function buildCard(p){
+    cardFile = null;
+    const W = 1080, H = 1920, M = 96;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const ar = lang==="ar";
+    const U = UI[lang];
+    const HEAD = ar ? "'Noto Naskh Arabic', serif" : "Newsreader, Georgia, serif";
+    const HW = ar ? "600 " : "500 ";
+    const BODY = ar ? "'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif" : "'IBM Plex Sans', system-ui, sans-serif";
+    let head = U.cardHead(archetype(p, lang));
+    const top3 = rankMajors(p).slice(0,3).map(r=>r.major.n[lang]);
+    const X0 = ar ? W - M : M;
+    function lines(text, font, maxW){
+      x.font = font;
+      const words = String(text).split(" "); const out = []; let cur = "";
+      words.forEach(w=>{ const t = cur ? cur + " " + w : w; if(x.measureText(t).width > maxW && cur){ out.push(cur); cur = w; } else cur = t; });
+      if(cur) out.push(cur);
+      return out;
+    }
+    function draw(k, dry){
+      x.direction = ar ? "rtl" : "ltr"; x.textAlign = ar ? "right" : "left"; x.textBaseline = "alphabetic";
+      x.fillStyle = "#FBFAF7"; x.fillRect(0,0,W,H);
+      /* the keystone mark: five stones, the center one in teal */
+      const r = 96, cx = ar ? W - M - r - 26 : M + r + 26, cy = 300;
+      x.lineWidth = 51; x.lineCap = "butt";
+      x.strokeStyle = "#2C333D"; x.setLineDash([52.6, 9.6]); x.beginPath(); x.arc(cx, cy, r, Math.PI, 2*Math.PI); x.stroke();
+      x.strokeStyle = "#0E5C57"; x.setLineDash([0, 124.4, 52.6, 640]); x.beginPath(); x.arc(cx, cy, r, Math.PI, 2*Math.PI); x.stroke();
+      x.setLineDash([]);
+      x.fillStyle = "#18202B"; x.font = "500 50px " + BODY;
+      x.fillText(U.sheetBrand, ar ? W - M - 2*r - 90 : M + 2*r + 90, 290);
+      /* the result */
+      x.fillStyle = "#0E5C57"; x.font = "500 46px " + BODY; x.fillText(U.cardKicker, X0, 560);
+      const size = Math.round(132*k), hl = lines(head, HW + size + "px " + HEAD, W - 2*M);
+      x.fillStyle = "#18202B"; x.font = HW + size + "px " + HEAD;
+      let y = 560 + size + Math.round(36*k);
+      hl.forEach(t=>{ x.fillText(t, X0, y); y += Math.round(size * (ar ? 1.5 : 1.14)); });
+      y += Math.round(10*k); x.fillStyle = "#E3DED3"; x.fillRect(M, y, W - 2*M, 3); y += Math.round(96*k);
+      x.fillStyle = "#5B636D"; x.font = "500 42px " + BODY; x.fillText(U.cardList, X0, y); y += Math.round(104*k);
+      top3.forEach((name, i)=>{
+        x.fillStyle = "#0E5C57"; x.font = HW + "64px " + HEAD;
+        x.fillText(ar ? arNum(i+1) : String(i+1), X0, y);
+        x.fillStyle = "#18202B";
+        const nl = lines(name, "500 54px " + BODY, W - 2*M - 100).slice(0,2);
+        nl.forEach((t, k)=>{ x.font = "500 54px " + BODY; x.fillText(t, ar ? X0 - 100 : X0 + 100, y + k*70); });
+        y += 70*nl.length + Math.round(56*k);
+      });
+      if(dry) return y - Math.round(56*k) - 70;
+      /* the invitation */
+      x.fillStyle = "#F2EEE6"; x.fillRect(0, 1560, W, 360);
+      x.fillStyle = "#18202B"; x.font = "500 48px " + BODY; x.fillText(U.cardCall, X0, 1672);
+      x.fillStyle = "#0E5C57"; x.font = "500 44px 'IBM Plex Sans', system-ui, sans-serif";
+      x.direction = "ltr"; x.fillText("saqeralkhalifa.com/major-compass", X0, 1752); x.direction = ar ? "rtl" : "ltr";
+      x.fillStyle = "#5B636D"; x.font = "400 36px " + BODY; x.fillText(U.cardBy, X0, 1832);
+    }
+    head = head.charAt(0).toUpperCase() + head.slice(1);
+    const need = [HW + "124px " + HEAD, "500 54px " + BODY, "400 36px " + BODY, "500 44px 'IBM Plex Sans'"];
+    const sample = ar ? "نتيجتي ١٢٣" : "My result 123";
+    const ready = (document.fonts && document.fonts.load)
+      ? Promise.all(need.map(f=>document.fonts.load(f, sample))).catch(function(){})
+      : Promise.resolve();
+    Promise.race([ready, new Promise(r=>setTimeout(r, 1500))]).then(function(){
+      let k = 1;
+      while(k > 0.62 && draw(k, true) > 1490) k -= 0.06;
+      draw(k, false);
+      c.toBlob(function(b){
+        if(!b) return;
+        try{ cardFile = new File([b], "youth-compass-result.png", {type:"image/png"}); }catch(e){ cardFile = null; }
+        if(cardUrl) URL.revokeObjectURL(cardUrl);
+        cardUrl = URL.createObjectURL(b);
+        $("cardImg").src = cardUrl; $("cardImg").alt = head;
+        $("cardSave").href = cardUrl;
+      }, "image/png");
+    });
+  }
+  async function shareCard(){
+    const U = UI[lang];
+    track("card-share");
+    try{
+      if(cardFile && navigator.canShare && navigator.canShare({files:[cardFile]})){
+        await navigator.share({files:[cardFile], text: U.cardText});
+        return;
+      }
+    }catch(e){ if(e && e.name==="AbortError") return; }
+    /* no share sheet on this device: show the picture so it can be saved */
+    if(cardUrl){
+      show("reveal");
+      $("cardPreview").style.display = "";
+      setTimeout(function(){ try{ $("cardPreview").scrollIntoView({block:"center"}); }catch(e){} }, 200);
+    }
   }
 
   function renderResults(p){
@@ -1985,11 +2467,48 @@ if (typeof document !== "undefined") (function(){
     $("r-majors-title").textContent = U.majorsTitle;
     $("r-majors-sub").textContent = U.majorsSub;
     var fb = $("flatbox"); if(fb){ fb.style.display = p.flat ? "" : "none"; $("r-flat").textContent = U.flatNote; }
+    /* MCVAL: what the student said matters, shown beside the matches and never scored */
+    var vb = $("valuesbox");
+    if(p.values && p.values.length){
+      var vnames = p.values.map(function(id){ var o = Q_VALUES.opts.filter(function(x){ return x.id===id; })[0]; return o ? o.t[lang] : ""; });
+      $("r-val-title").textContent = U.valTitle;
+      $("r-val-text").textContent = U.valLine(vnames, U.sectorLine[p.sector] || "");
+      vb.style.display = "";
+    } else { vb.style.display = "none"; }
+    $("r-coun-send").textContent = U.counSend;
+    $("r-again").textContent = U.again;
+    $("r-ask-title").textContent = U.askTitle;
+    $("r-ask-list").innerHTML = U.ask.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    $("r-ask-list").style.listStyleType = lang==="ar" ? "arabic-indic" : "decimal";
+    /* MCSURE: one tap on how clear the choice is now. It is counted as an event and nothing else. */
+    $("r-sure-title").textContent = U.sureTitle;
+    var so = $("r-sure-opts"); so.innerHTML = "";
+    U.sure.forEach(function(label, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn secondary"; b.textContent = label;
+      b.addEventListener("click", function(){
+        track("sure-" + (i+1));
+        so.innerHTML = ""; $("r-sure-thanks").textContent = UI[lang].sureThanks;
+      });
+      so.appendChild(b);
+    });
+    $("r-sure-thanks").textContent = "";
+    $("r-bonus-title").textContent = U.bonusTitle;
+    $("r-bonus-sub").textContent = U.bonusSub;
+    $("r-bonus-go").textContent = bonus.done ? U.bonusAgain : U.bonusGo;
+    $("r-bonus-score").textContent = bonus.done ? U.bonusScore(bonus.right, BONUS.length) : "";
     $("r-next-title").textContent = U.nextTitle;
     $("r-next-sub").textContent = U.nextSub;
     $("r-next-sch").textContent = U.nextSch;
     $("r-next-exp").textContent = U.nextExp;
     $("r-next-par").innerHTML = U.nextPar;
+    /* MCENTRY: hand the certificate, track and average range to the entry checker */
+    var ea = $("r-next-par").querySelector("a");
+    if(ea && p.qual){
+      var eq = "?q=" + p.qual + (p.track ? "&t=" + p.track : "") + (p.result ? "&r=" + p.result : "") +
+               (market && market!=="xx" ? "&c=" + market : "") + "&lang=" + lang;
+      ea.href = ea.href.split("?")[0] + eq;
+    }
 
     /* MCDB: send the student to the dealbreaker guide on their own answer */
     const db = $("r-next-db");
@@ -2107,22 +2626,28 @@ if (typeof document !== "undefined") (function(){
     applyChrome();
     const active = document.querySelector(".screen.active").id;
     if(active==="screen-quiz") renderQuestion();
-    if(active==="screen-results") renderResults(computeProfile(answers));
+    if(active==="screen-results" || active==="screen-reveal"){ const lp = computeProfile(answers); renderResults(lp); renderReveal(lp); }
   });
   $("startBtn").addEventListener("click", ()=>{
     if(!startTime) startTime = Date.now();
     track("start");
     show("quiz"); renderQuestion();
   });
-  $("backBtn").addEventListener("click", ()=>{ if(current>0){ current--; renderQuestion(); } });
+  $("backBtn").addEventListener("click", ()=>{ if(!bonus.on) goBack(); });
   $("nextBtn").addEventListener("click", ()=>{
-    if(answers[current]==null) return;
-    if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
-    else finish();
+    if(bonus.on) return;
+    const a = answers[current];
+    if(a==null || (Array.isArray(a) && !a.length)) return;
+    goNext();
   });
   $("retakeBtn").addEventListener("click", ()=>{
     answers.fill(null); current = 0;
+    bonus.on = false; bonus.done = false; bonus.i = 0; bonus.right = 0;
     show("intro");
+  });
+  $("r-bonus-go").addEventListener("click", ()=>{
+    bonus.on = true; bonus.done = false; bonus.i = 0; bonus.right = 0;
+    show("quiz"); renderBonus();
   });
   $("mktSelect").addEventListener("change", (e)=>{
     market = e.target.value;
@@ -2166,6 +2691,24 @@ if (typeof document !== "undefined") (function(){
     }
   });
   $("mailInput").addEventListener("focus", ()=>{ track("mc-optin-open"); }, {once:true});
+  /* MCCOUN: the same hand off for a counselor or teacher, written in the student's own language */
+  $("r-coun-send").addEventListener("click", async ()=>{
+    const U = UI[lang];
+    const p = lastProfile; if(!p) return;
+    const list = rankMajors(p).slice(0,3).map((r,i)=> (lang==="ar" ? arNum(i+1) : (i+1)) + ". " + r.major.n[lang]).join("\n");
+    const txt = U.counMsg(list, "https://saqeralkhalifa.github.io/major-compass/?lang=" + lang);
+    track("counselor-share");
+    try{
+      if(navigator.share){ await navigator.share({text: txt}); return; }
+      await navigator.clipboard.writeText(txt);
+      const b = $("r-coun-send");
+      b.textContent = U.counCopied;
+      setTimeout(()=>{ b.textContent = U.counSend; }, 3000);
+    }catch(e){/* user cancelled */}
+  });
+  $("v-go").addEventListener("click", ()=>{ show("results"); });
+  $("v-card").addEventListener("click", shareCard);
+  $("cardBtn").addEventListener("click", shareCard);
   $("printBtn").addEventListener("click", ()=>window.print());
   $("shareBtn").addEventListener("click", async ()=>{
     const url = location.href.split("#")[0];

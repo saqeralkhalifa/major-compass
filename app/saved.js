@@ -50,8 +50,8 @@
     var list = A.readJSON(A.K_RESULTS, []);
     if (!Array.isArray(list) || !list.length) {
       box.innerHTML = '<div class="card empty">' +
-        t('You have not finished the quiz yet. It takes about seven minutes.',
-          'لم تُكمل الاختبار بعد. يستغرق نحو سبع دقائق.') +
+        t('You have not finished the quiz yet. It takes a few minutes.',
+          'لم تُكمل الاختبار بعد. يستغرق دقائق قليلة.') +
         ' <a href="quiz.html">' + t('Start it', 'ابدأه') + '</a>.</div>';
       return;
     }
@@ -63,8 +63,12 @@
           '<div class="bar"><i style="width:' + Math.max(4, Math.min(100, x.pct)) + '%"></i></div>' +
           '<div class="pct">' + (x.band && BAND[x.band] ? BAND[x.band][L()] : '') + '</div></div>';
       }).join('');
-      var avoid = r.avoid && r.avoid !== 'none' && DB[r.avoid]
-        ? '<div class="when" style="margin-top:10px">' + t('You ruled out: ', 'استبعدت: ') + DB[r.avoid][L()] + '</div>' : '';
+      /* newer results can rule out several things; older ones carry one */
+      var av = (Array.isArray(r.avoidAll) && r.avoidAll.length ? r.avoidAll : [r.avoid])
+        .filter(function (k) { return k && k !== 'none' && DB[k]; });
+      var avoid = av.length
+        ? '<div class="when" style="margin-top:10px">' + t('You ruled out: ', 'استبعدت: ') +
+          av.map(function (k) { return DB[k][L()]; }).join(t(', ', '، ')) + '</div>' : '';
       return '<div class="card">' +
         '<div class="when">' + d.toLocaleDateString(L() === 'ar' ? 'ar-BH-u-nu-arab' : 'en-GB',
           { day: 'numeric', month: 'long', year: 'numeric' }) +
