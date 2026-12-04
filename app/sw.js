@@ -1,7 +1,7 @@
 /* Youth Compass service worker.
    The whole app is precached so it opens with no network. Content under data/
    is network-first, so a corrected deadline reaches the phone without a release. */
-const CACHE = 'mc-app-yc20261204b';
+const CACHE = 'mc-app-yc20261204c';
 const SHELL = [
   "qm/qm.css",
   "qm/qm-bar.js",

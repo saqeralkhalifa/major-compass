@@ -831,7 +831,7 @@ const UI = {
     how4: "What matters to you in a future career.",
     start: "Start the assessment",
     note: "Tip: answer as you really are, rather than how you think you “should” answer. Ignore money and prestige, and imagine all careers pay the same. This is a guidance tool to explore options, not a final verdict.",
-    refs: "Method and sources: interest questions follow the Holland RIASEC framework used in the U.S. Department of Labor's O*NET program (database 30.3, May 2026). Puzzles follow standard aptitude-test formats (numerical, logical, verbal, spatial). Demand indicators are country-specific and draw on each nation's current strategy and labor-market reporting: Bahrain EDB priority sectors and Skills Bahrain reports, Saudi Vision 2030 and 2025-2026 Saudization decisions, We the UAE 2031 and Operation 300bn, Qatar National Vision 2030 and its Third National Development Strategy, Kuwait Vision 2035, Oman Vision 2040 and its Digital Economy Roadmap, plus the World Economic Forum Future of Jobs Report 2025 for the global outlook.",
+    refs: "Method and sources: interest questions follow the Holland RIASEC framework used in the U.S. Department of Labor's O*NET program (database 30.3, May 2026). Each major is matched through a six number interest profile, averaged from the occupational interest profiles O*NET publishes (database 30.2) for the occupations that major leads to. Puzzles follow standard aptitude-test formats (numerical, logical, verbal, spatial). Demand indicators are country-specific and draw on each nation's current strategy and labor-market reporting: Bahrain EDB priority sectors and Skills Bahrain reports, Saudi Vision 2030 and 2025-2026 Saudization decisions, We the UAE 2031 and Operation 300bn, Qatar National Vision 2030 and its Third National Development Strategy, Kuwait Vision 2035, Oman Vision 2040 and its Digital Economy Roadmap, plus the World Economic Forum Future of Jobs Report 2025 for the global outlook.",
     back: "← Back",
     next: "Next →",
     whyQ: "Why this question:",
@@ -910,7 +910,7 @@ const UI = {
     how4: "ما يهمّك في مستقبلك المهني.",
     start: "ابدأ الاختبار",
     note: "نصيحة: أجب بصدق، لا كما “يجب” أن تجيب. تجاهل المال والمكانة الاجتماعية، وتخيّل أن كل المهن براتب واحد. هذا الاختبار أداة إرشادية لاستكشاف الخيارات، وليس حكمًا نهائيًا.",
-    refs: "المنهجية والمصادر: أسئلة الميول تتبع إطار هولاند RIASEC المستخدم في برنامج O*NET التابع لوزارة العمل الأمريكية (قاعدة البيانات ٣٠٫٣، مايو ٢٠٢٦). والألغاز تتبع الصيغ المعتمدة في اختبارات القدرات (عددية، منطقية، لغوية، مكانية). ومؤشرات الطلب خاصة بكل دولة وتستند إلى استراتيجيتها الحالية وتقارير سوق العمل فيها: قطاعات الأولوية لدى مجلس التنمية الاقتصادية وتقارير مهارات البحرين، ورؤية السعودية ٢٠٣٠ وقرارات التوطين ٢٠٢٥-٢٠٢٦، ورؤية الإمارات ٢٠٣١ ومشروع ٣٠٠ مليار، ورؤية قطر الوطنية ٢٠٣٠ واستراتيجيتها الثالثة للتنمية، ورؤية الكويت ٢٠٣٥، ورؤية عُمان ٢٠٤٠ وخارطة اقتصادها الرقمي، إضافة إلى تقرير مستقبل الوظائف ٢٠٢٥ للنظرة العالمية.",
+    refs: "المنهجية والمصادر: أسئلة الميول تتبع إطار هولاند RIASEC المستخدم في برنامج O*NET التابع لوزارة العمل الأمريكية (قاعدة البيانات ٣٠٫٣، مايو ٢٠٢٦). ويُطابَق كل تخصص عبر ملف اهتمامات من ستة أرقام، هو متوسط ملفات الاهتمامات المهنية التي ينشرها O*NET (قاعدة البيانات ٣٠٫٢) للمهن التي يقود إليها التخصص. والألغاز تتبع الصيغ المعتمدة في اختبارات القدرات (عددية، منطقية، لغوية، مكانية). ومؤشرات الطلب خاصة بكل دولة وتستند إلى استراتيجيتها الحالية وتقارير سوق العمل فيها: قطاعات الأولوية لدى مجلس التنمية الاقتصادية وتقارير مهارات البحرين، ورؤية السعودية ٢٠٣٠ وقرارات التوطين ٢٠٢٥-٢٠٢٦، ورؤية الإمارات ٢٠٣١ ومشروع ٣٠٠ مليار، ورؤية قطر الوطنية ٢٠٣٠ واستراتيجيتها الثالثة للتنمية، ورؤية الكويت ٢٠٣٥، ورؤية عُمان ٢٠٤٠ وخارطة اقتصادها الرقمي، إضافة إلى تقرير مستقبل الوظائف ٢٠٢٥ للنظرة العالمية.",
     back: "→ رجوع",
     next: "التالي ←",
     whyQ: "لماذا هذا السؤال؟",
@@ -1695,9 +1695,13 @@ function rankMajors(p){
     .sort((a,b)=>b.s-a.s)
     .slice(0,5);
   const best = all.length ? all[0].s : 0;
+  const ORDER = {strong:0, good:1, look:2};
+  let floor = "strong";
   return all.map(x=>{
-    const band = p.flat ? "look"
+    let band = p.flat ? "look"
       : ((best - x.s) <= 0.04 && x.r >= 0.6 ? "strong" : (x.r >= 0.3 ? "good" : "look"));
+    /* a major never shows a better band than the one ranked above it */
+    if(ORDER[band] < ORDER[floor]) band = floor; else floor = band;
     return {major:x.m, pct: Math.min(98, Math.round(x.s*100)), fit: Math.round(x.r*100), band: band};
   });
 }
