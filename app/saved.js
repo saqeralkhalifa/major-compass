@@ -38,6 +38,13 @@
 
   function name(id) { var m = MAJORS[id]; return m ? m[L()] : id; }
 
+  /* Results are shown as three bands. Older saved results carry no band and show the bar only. */
+  var BAND = {
+    strong: { en: 'Strong fit', ar: 'توافق قوي' },
+    good: { en: 'Good fit', ar: 'توافق جيد' },
+    look: { en: 'Worth a look', ar: 'يستحق النظر' }
+  };
+
   function renderResults() {
     var box = document.getElementById('results');
     var list = A.readJSON(A.K_RESULTS, []);
@@ -54,7 +61,7 @@
         return '<div class="row">' +
           '<div class="nm"><a href="explore.html#' + esc(x.id) + '">' + esc(name(x.id)) + '</a></div>' +
           '<div class="bar"><i style="width:' + Math.max(4, Math.min(100, x.pct)) + '%"></i></div>' +
-          '<div class="pct">' + (L() === 'ar' ? arNum(x.pct) + '٪' : x.pct + '%') + '</div></div>';
+          '<div class="pct">' + (x.band && BAND[x.band] ? BAND[x.band][L()] : '') + '</div></div>';
       }).join('');
       var avoid = r.avoid && r.avoid !== 'none' && DB[r.avoid]
         ? '<div class="when" style="margin-top:10px">' + t('You ruled out: ', 'استبعدت: ') + DB[r.avoid][L()] + '</div>' : '';
