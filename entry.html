@@ -1854,6 +1854,19 @@ $("langToggle").addEventListener("click", () => {
     if(map[tz]) ct = map[tz];
   }catch(e){}
 })();
+/* MCHAND: the quiz can hand over a certificate, a track and a country in the address.
+   The average is never filled in from a range, because a range is not a mark. */
+(function fromQuiz(){
+  try{
+    var ps = new URLSearchParams(location.search);
+    var q = {national:"nat", british:"alevel", ib:"ib", american:"us", indian:"cbse"}[ps.get("q")];
+    var t = {science:"sci", literary:"lit", commercial:"com", technical:"tech"}[ps.get("t")];
+    var c = ps.get("c");
+    if(q) curr = q;
+    if(t) track = t;
+    if(c && CTY_ORDER.indexOf(c) !== -1) ct = c;
+  }catch(e){}
+})();
 render();
 
 </script>
