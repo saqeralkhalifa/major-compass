@@ -697,7 +697,10 @@ hr{border-top-color:var(--line);}
   font-size:10.5px; letter-spacing:0;}
 [dir="rtl"] .subj, [dir="rtl"] .tag{font-size:13px; letter-spacing:0;}
 .opt{background:var(--card); border-color:var(--line-2); color:var(--ink);}
-.opt:hover{border-color:var(--qm-accent);}
+/* hover styling is for a mouse only. On a phone it would stick to the next question's option
+   under the finger and look like an answer already chosen. */
+@media (hover:hover) and (pointer:fine){ .opt:hover{border-color:var(--qm-accent);} }
+.opt{-webkit-tap-highlight-color:transparent;}
 .opt.selected{background:var(--paper-2); border-color:var(--qm-accent); color:var(--qm-accent);}
 .progress-bar, .bar-track{background:var(--paper-2);}
 .progress-fill, .bar-fill{background:var(--qm-accent);}
@@ -2281,7 +2284,24 @@ if (typeof document !== "undefined") (function(){
   function show(screen){
     document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
     $("screen-"+screen).classList.add("active");
-    window.scrollTo({top:0, behavior:"smooth"});
+    /* jump to the top at once. A smooth scroll is dropped by iOS Safari when the page height
+       changes in the same moment. */
+    jumpTop();
+    setTimeout(jumpTop, 60);
+  }
+  function jumpTop(){
+    /* the page uses smooth scrolling for its links, so it is switched off for this one jump */
+    var de = document.documentElement;
+    de.style.scrollBehavior = "auto";
+    try{ window.scrollTo({top:0, left:0, behavior:"instant"}); }catch(e){ window.scrollTo(0, 0); }
+    de.scrollTop = 0; if(document.body) document.body.scrollTop = 0;
+    setTimeout(function(){ de.style.scrollBehavior = ""; }, 150);
+  }
+  function toTopOfQuestion(){
+    /* a new question starts at the top, and nothing keeps the look of the last tap */
+    try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
+    var z = document.querySelector(".progress-zone");
+    if(z && z.getBoundingClientRect().top < 0) jumpTop();
   }
 
   /* MCTIME: progress is measured in expected seconds, so the bar moves fastest through the quick ratings */
@@ -2316,7 +2336,7 @@ if (typeof document !== "undefined") (function(){
         if(o.correct) bonus.right++;
         b.classList.add("selected");
         setTimeout(()=>{
-          if(bonus.i < BONUS.length-1){ bonus.i++; renderBonus(); }
+          if(bonus.i < BONUS.length-1){ bonus.i++; renderBonus(); toTopOfQuestion(); }
           else { bonus.on = false; bonus.done = true; show("results"); renderResults(computeProfile(answers)); }
         }, 260);
       });
@@ -2330,13 +2350,13 @@ if (typeof document !== "undefined") (function(){
     let n = current + 1;
     while(n < QUESTIONS.length && isSkipped(QUESTIONS[n], answers)) n++;
     if(n >= QUESTIONS.length){ finish(); return; }
-    current = n; renderQuestion();
+    current = n; renderQuestion(); toTopOfQuestion();
   }
   function goBack(){
     let n = current - 1;
     while(n >= 0 && isSkipped(QUESTIONS[n], answers)) n--;
     if(n < 0) return;
-    current = n; renderQuestion();
+    current = n; renderQuestion(); toTopOfQuestion();
   }
 
   function renderQuestion(){
