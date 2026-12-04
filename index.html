@@ -963,6 +963,7 @@ html[lang="ar"] .navbtn{font-size:15px !important}
 
     <h2 class="majors-title serif" id="r-majors-title"></h2>
     <p class="majors-sub" id="r-majors-sub"></p>
+    <div class="nextbox" id="flatbox" style="display:none"><p id="r-flat" style="margin:0"></p></div>
 
     <div class="mktbar">
       <label for="mktSelect" id="r-mkt-label"></label>
@@ -1104,6 +1105,8 @@ const UI = {
     disclaimer: "This assessment is an exploration tool based on established career-interest research (Holland RIASEC model and public-domain O*NET Interest Profiler items, combined with aptitude and work-value measures). It is guidance, not a decision made for you: use your results as a starting point for research and for conversations with counselors, family, and professionals, and trust your own judgment.",
     footer: 'Prepared by <a href="https://www.saqeralkhalifa.com">Dr. Saqer AlKhalifa</a> · Free for all students · <a href="https://saqeralkhalifa.com/privacy/">Privacy</a>',
     matchWord: "match",
+    band: {strong:"Strong fit", good:"Good fit", look:"Worth a look"},
+    flatNote: "Your answers were close to each other across all six interest areas, so these matches are weaker than usual. That is common at your age, because interests are still forming. Treat the list as a place to start exploring, and take the quiz again in a few months.",
     andWord: " and ",
     whyInterest: (names)=>`Strong match with your ${names} interests`,
     whyValue: (names)=>`fits your drive for ${names}`,
@@ -1180,6 +1183,8 @@ const UI = {
     disclaimer: "هذا الاختبار أداة استكشافية تستند إلى أبحاث الميول المهنية الراسخة (نموذج هولاند RIASEC وبنود O*NET Interest Profiler المتاحة للعموم، مع مقاييس القدرات والقيم المهنية). هو إرشاد لا قرار نهائي: استخدم نتيجتك نقطة انطلاق للبحث والحوار مع المرشدين وأهلك والمختصين، وثق بحكمك الشخصي.",
     footer: 'إعداد <a href="https://www.saqeralkhalifa.com">د. صقر بن سلمان آل خليفة</a> · مجاني لجميع الطلبة · <a href="https://saqeralkhalifa.com/privacy/">الخصوصية</a>',
     matchWord: "توافق",
+    band: {strong:"توافق قوي", good:"توافق جيد", look:"يستحق النظر"},
+    flatNote: "جاءت إجاباتك متقاربة في مجالات الاهتمام الستة، ولذلك فهذه التوافقات أضعف من المعتاد. هذا شائع في سنّك لأن الاهتمامات ما زالت تتشكل. اعتبر القائمة نقطة بداية للاستكشاف، وأعد الاختبار بعد بضعة أشهر.",
     andWord: " و",
     whyInterest: (names)=>`توافق قوي مع ميولك ${names}`,
     whyValue: (names)=>`ينسجم مع ميلك إلى ${names}`,
@@ -1366,7 +1371,7 @@ const QUESTIONS = [
   {sec:0, type:"likert", dim:"C", t:{en:"Work with spreadsheets and detailed calculations", ar:"العمل على جداول البيانات والحسابات الدقيقة"}},
 
   /* ===== Section 1: School & strengths ===== */
-  {sec:1, type:"mc", why:{en:"The subject you enjoy most is one of the strongest predictors of which major you will finish and succeed in.", ar:"المادة التي تستمتع بها أكثر هي من أقوى المؤشرات على التخصص الذي ستكمله وتنجح فيه."}, t:{en:"Which school subject do you most look forward to?", ar:"أي مادة دراسية تنتظر حصتها بشوق؟"}, opts:[
+  {sec:1, type:"mc", why:{en:"Students whose interests match their major are more likely to stay in it, and the subject you enjoy most is a good sign of those interests.", ar:"الطلبة الذين تتوافق اهتماماتهم مع تخصصهم أكثر ثباتًا فيه، والمادة التي تستمتع بها أكثر من غيرها مؤشر جيد على تلك الاهتمامات."}, t:{en:"Which school subject do you most look forward to?", ar:"أي مادة دراسية تنتظر حصتها بشوق؟"}, opts:[
     {t:{en:"Mathematics", ar:"الرياضيات"}, w:{riasec:{I:2,C:1}, apts:{num:2}}},
     {t:{en:"Sciences (physics, chemistry, biology)", ar:"العلوم (فيزياء، كيمياء، أحياء)"}, w:{riasec:{I:3}, apts:{log:1}}},
     {t:{en:"Languages & literature", ar:"اللغات والأدب"}, w:{riasec:{A:2,S:1}, apts:{verb:2}}},
@@ -1386,7 +1391,7 @@ const QUESTIONS = [
     {t:{en:"History & social studies", ar:"التاريخ والدراسات الاجتماعية"}, w:{riasec:{S:-1}, apts:{verb:-1}}},
     {t:{en:"PE & sports", ar:"التربية الرياضية"}, w:{riasec:{R:-2}}}
   ]},
-  {sec:1, type:"mc", why:{en:"Losing track of time (flow) reveals your natural motivation, and motivation predicts persistence at university better than grades alone.", ar:"نسيان الوقت أثناء نشاط ما يكشف دافعك الطبيعي، والدافع يتنبأ بالمثابرة في الجامعة أفضل من الدرجات وحدها."}, t:{en:"Doing which of these makes you lose track of time?", ar:"أثناء أيّ من هذه الأنشطة تنسى الوقت تمامًا؟"}, opts:[
+  {sec:1, type:"mc", why:{en:"Losing track of time shows what you are naturally drawn to, and the quiz uses it as one more sign of your interests.", ar:"نسيان الوقت يدل على ما يجذبك بطبيعتك، والاختبار يعتمده علامة إضافية على اهتماماتك."}, t:{en:"Doing which of these makes you lose track of time?", ar:"أثناء أيّ من هذه الأنشطة تنسى الوقت تمامًا؟"}, opts:[
     {t:{en:"Solving a hard puzzle or problem", ar:"حل مسألة أو لغز صعب"}, w:{riasec:{I:2}, vals:{analyzing:2}}},
     {t:{en:"Designing or making something new", ar:"تصميم أو صنع شيء جديد"}, w:{riasec:{A:2}, vals:{creating:2}}},
     {t:{en:"Helping someone with their work or problems", ar:"مساعدة شخص في عمله أو مشكلته"}, w:{riasec:{S:2}, vals:{helping:2}}},
@@ -1452,12 +1457,12 @@ const QUESTIONS = [
   {sec:2, type:"puzzle", apt:"spat", t:{en:"You fold a square sheet of paper in half, then in half again, and punch ONE hole through all the layers. How many holes are there when you unfold it?", ar:"طويت ورقة مربعة من المنتصف، ثم من المنتصف مرة أخرى، وثقبتها ثقبًا واحدًا عبر كل الطبقات. كم ثقبًا تجد عند فتحها بالكامل؟"}, opts:[
     {t:{en:"2", ar:"٢"}}, {t:{en:"3", ar:"٣"}}, {t:{en:"4", ar:"٤"}, correct:true}, {t:{en:"8", ar:"٨"}}
   ]},
-  {sec:2, type:"puzzle", apt:"spat", t:{en:"An arrow points up (⬆️). You rotate it 90° clockwise. Which way does it point now?", ar:"سهم يشير إلى الأعلى (⬆️). أدرته ٩٠ درجة باتجاه عقارب الساعة. إلى أين يشير الآن؟"}, opts:[
-    {t:{en:"Up ⬆️", ar:"إلى الأعلى ⬆️"}}, {t:{en:"Down ⬇️", ar:"إلى الأسفل ⬇️"}}, {t:{en:"Left ⬅️", ar:"إلى اليسار ⬅️"}}, {t:{en:"Right ➡️", ar:"إلى اليمين ➡️"}, correct:true}
+  {sec:2, type:"puzzle", apt:"spat", t:{en:"An arrow points up. You rotate it 90° clockwise. Which way does it point now?", ar:"سهم يشير إلى الأعلى. أدرته ٩٠ درجة باتجاه عقارب الساعة. إلى أين يشير الآن؟"}, opts:[
+    {t:{en:"Up", ar:"إلى الأعلى"}}, {t:{en:"Down", ar:"إلى الأسفل"}}, {t:{en:"Left", ar:"إلى اليسار"}}, {t:{en:"Right", ar:"إلى اليمين"}, correct:true}
   ]},
 
   /* ===== Section 3: What matters to you ===== */
-  {sec:3, type:"mc", why:{en:"Removing money and prestige from the picture shows what attracts you, which is what keeps people happy in a career long-term.", ar:"إزالة المال والمكانة من الصورة تكشف ما يجذبك حقًا، وهذا ما يُبقي الإنسان سعيدًا في مهنته على المدى الطويل."}, t:{en:"Imagine every job paid exactly the same salary. Which would you choose?", ar:"تخيّل أن كل الوظائف براتب واحد تمامًا. أيّها تختار؟"}, opts:[
+  {sec:3, type:"mc", why:{en:"Removing money and prestige from the picture shows what attracts you, and interest in the work itself predicts how well people do in it.", ar:"استبعاد المال والمكانة من الصورة يُظهر ما يجذبك فعلًا، والاهتمام بالعمل نفسه يتنبأ بمدى إتقان صاحبه له."}, t:{en:"Imagine every job paid exactly the same salary. Which would you choose?", ar:"تخيّل أن كل الوظائف براتب واحد تمامًا. أيّها تختار؟"}, opts:[
     {t:{en:"Treat and care for patients", ar:"علاج المرضى والاعتناء بهم"}, w:{riasec:{S:1}, vals:{helping:3}}},
     {t:{en:"Design a building or a bridge", ar:"تصميم مبنى أو جسر"}, w:{riasec:{R:1}, vals:{building:2,creating:1}}},
     {t:{en:"Analyze data to solve a big problem", ar:"تحليل البيانات لحل مشكلة كبيرة"}, w:{riasec:{I:1}, vals:{analyzing:3}}},
@@ -1473,7 +1478,7 @@ const QUESTIONS = [
     {t:{en:"I'm known for my creativity", ar:"أنني معروف بإبداعي"}, w:{riasec:{A:1}, vals:{creating:2}}},
     {t:{en:"I have a stable, respected career", ar:"أن لديّ مسيرة مهنية مستقرة ومحترمة"}, w:{riasec:{C:1}, vals:{structure:2}}}
   ]},
-  {sec:3, type:"mc", why:{en:"You will spend thousands of days at work. Fit with the daily environment strongly affects long-term satisfaction.", ar:"ستقضي آلاف الأيام في عملك، والانسجام مع بيئة العمل اليومية يؤثر بقوة على رضاك على المدى الطويل."}, t:{en:"Pick your ideal place to spend a working day:", ar:"اختر المكان المثالي لقضاء يوم عملك:"}, opts:[
+  {sec:3, type:"mc", why:{en:"You will spend thousands of days at work, so the place you picture yourself in is a useful sign of the work that suits you.", ar:"ستقضي آلاف الأيام في العمل، ولذلك فالمكان الذي تتخيل نفسك فيه علامة مفيدة على العمل الذي يناسبك."}, t:{en:"Pick your ideal place to spend a working day:", ar:"اختر المكان المثالي لقضاء يوم عملك:"}, opts:[
     {t:{en:"A hospital or clinic", ar:"مستشفى أو عيادة"}, w:{riasec:{S:2}, vals:{helping:1}}},
     {t:{en:"A science or technology lab", ar:"مختبر علمي أو تقني"}, w:{riasec:{I:2}, vals:{analyzing:1}}},
     {t:{en:"A creative studio", ar:"استوديو إبداعي"}, w:{riasec:{A:2}, vals:{creating:1}}},
@@ -1495,7 +1500,7 @@ const QUESTIONS = [
     {t:{en:"Around 4 years, please", ar:"حوالي ٤ سنوات فقط"}, years:"four"},
     {t:{en:"The shortest practical route to a good job", ar:"أقصر طريق عملي لوظيفة جيدة"}, years:"short"}
   ]},
-  {sec:3, type:"mc", special:"avoid", why:{en:"Career research shows dealbreakers eliminate options faster than attractions choose them. One honest answer here prevents a painful mismatch.", ar:"أبحاث المهن تُظهر أن المنفّرات تستبعد الخيارات أسرع مما تجذبها المحفزات. إجابة صادقة هنا تجنّبك اختيارًا مؤلمًا."}, t:{en:"Be honest: which of these would you most want to AVOID in your daily work?", ar:"أيّ من هذه تريد تجنّبه في عملك اليومي أكثر شيء؟"}, opts:[
+  {sec:3, type:"mc", special:"avoid", why:{en:"Career decision research recommends ruling out what you cannot accept before comparing what is left. One honest answer here keeps unsuitable majors out of your list.", ar:"توصي أبحاث القرار المهني باستبعاد ما لا تقبله قبل المقارنة بين ما يبقى. إجابة صادقة واحدة هنا تُبعد التخصصات غير المناسبة عن قائمتك."}, t:{en:"Be honest: which of these would you most want to AVOID in your daily work?", ar:"أيّ من هذه تريد تجنّبه في عملك اليومي أكثر شيء؟"}, opts:[
     {t:{en:"Blood, hospitals, and sick people", ar:"الدم والمستشفيات والمرضى"}, avoid:"medical"},
     {t:{en:"Lots of advanced mathematics", ar:"الكثير من الرياضيات المتقدمة"}, avoid:"math"},
     {t:{en:"Speaking in front of people all the time", ar:"التحدث أمام الناس طوال الوقت"}, avoid:"speaking"},
@@ -1708,6 +1713,7 @@ function computeProfile(answers){
   const vals = {helping:0,building:0,analyzing:0,leading:0,creating:0,structure:0};
   const aptSelf = {num:0,verb:0,log:0,spat:0};
   const aptTest = {num:0,verb:0,log:0,spat:0};
+  const lk = {R:0,I:0,A:0,S:0,E:0,C:0};
   let years = "any", avoid = "none";
 
   QUESTIONS.forEach((q,i)=>{
@@ -1715,6 +1721,7 @@ function computeProfile(answers){
     if(a==null) return;
     if(q.type==="likert"){
       riasec[q.dim] += a; // 0..4
+      lk[q.dim] += a;
     } else if(q.type==="puzzle"){
       if(q.opts[a] && q.opts[a].correct) aptTest[q.apt] += 1;
     } else { // mc
@@ -1756,7 +1763,11 @@ function computeProfile(answers){
   const code = Object.keys(riasec).sort((x,y)=>riasec[y]-riasec[x]).slice(0,3);
 
   const puzzles = aptTest.num + aptTest.verb + aptTest.log + aptTest.spat;
-  return {riasec, riasecN, vals: valsN, apt: aptN, aptRaw: apt, code, years, avoid, puzzles};
+  /* MCFLAT: when all six interest areas are rated within two points of each other the
+     profile cannot separate majors, and the results page says so. */
+  const lv = Object.keys(lk).map(k=>lk[k]);
+  const flat = (Math.max.apply(null,lv) - Math.min.apply(null,lv)) <= 2;
+  return {riasec, riasecN, vals: valsN, apt: aptN, aptRaw: apt, code, years, avoid, puzzles, flat};
 }
 
 function scoreMajor(m, p){
@@ -1787,10 +1798,17 @@ function scoreMajor(m, p){
 }
 
 function rankMajors(p){
-  return MAJORS.map(m=>({m, s:scoreMajor(m,p)}))
+  /* MCBAND: the page shows three bands, never a percentage. A band is set by how far a
+     major sits behind the student's own best match. pct stays in the record for analysis. */
+  const all = MAJORS.map(m=>({m, s:scoreMajor(m,p)}))
     .sort((a,b)=>b.s-a.s)
-    .slice(0,5)
-    .map(x=>({major:x.m, pct: Math.min(98, Math.round(x.s*100))}));
+    .slice(0,5);
+  const best = all.length ? all[0].s : 0;
+  return all.map(x=>{
+    const gap = (best - x.s) * 100;
+    const band = p.flat ? "look" : (gap <= 3 ? "strong" : (gap <= 8 ? "good" : "look"));
+    return {major:x.m, pct: Math.min(98, Math.round(x.s*100)), band: band};
+  });
 }
 
 /* why-it-fits sentence, per language */
@@ -1896,7 +1914,9 @@ if (typeof document !== "undefined") (function(){
       const payload = {
         lang: lang,
         code: p.code.join(""),
-        top: ranked.map(r=>({id: r.major.id, pct: r.pct})),
+        top: ranked.map(r=>({id: r.major.id, pct: r.pct, band: r.band})),
+        flat: p.flat ? 1 : 0,
+        ver: "s1",
         puzzles: p.puzzles,
         years: p.years,
         avoid: p.avoid,
@@ -2009,6 +2029,7 @@ if (typeof document !== "undefined") (function(){
     $("r-codeline").innerHTML = U.codeLine(p.code.join(""));
     $("r-majors-title").textContent = U.majorsTitle;
     $("r-majors-sub").textContent = U.majorsSub;
+    var fb = $("flatbox"); if(fb){ fb.style.display = p.flat ? "" : "none"; $("r-flat").textContent = U.flatNote; }
     $("r-next-title").textContent = U.nextTitle;
     $("r-next-sub").textContent = U.nextSub;
     $("r-next-sch").textContent = U.nextSch;
@@ -2129,7 +2150,7 @@ if (typeof document !== "undefined") (function(){
       card.innerHTML =
         `<div class="mtop"><span class="mrank">${lang==="ar" ? arNum(idx+1) : idx+1}</span>` +
         `<span class="mname serif">${m.n[lang]}</span>` +
-        `<span class="mpct">${lang==="ar" ? arNum(r.pct) + "٪" : r.pct + "%"} ${U.matchWord}</span></div>` +
+        `<span class="mpct">${U.band[r.band]}</span></div>` +
         `<p class="mwhy"><b>${U.whyLabel}</b> ${buildWhy(m, p, lang)}</p>` +
         `<p class="mcareers"><b>${U.careersLabel}</b> ${m.c[lang].join(" · ")}</p>` +
         badge +
@@ -2190,6 +2211,21 @@ if (typeof document !== "undefined") (function(){
       $("shareBtn").textContent = U.shareCopied;
       setTimeout(()=>{ $("shareBtn").textContent = U.share; }, 2500);
     }catch(e){/* user cancelled */}
+  });
+
+  /* MCTAP: count which next step a student opens from the results page.
+     These are plain counts of taps and carry nothing about the student. */
+  [["r-next-sch","res-schol"],["r-next-exp","res-explore"],["r-next-db","res-routes"],
+   ["r-next-int","res-intern"],["r-par-read","res-parents"]].forEach(function(x){
+    var el = $(x[0]); if(el) el.addEventListener("click", function(){ track(x[1]); });
+  });
+  $("majorCards").addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a.mread") : null;
+    if(a) track("res-major");
+  });
+  $("r-next-par").addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if(a && /entry\.html/.test(a.getAttribute("href")||"")) track("res-entry");
   });
 
   applyChrome();
