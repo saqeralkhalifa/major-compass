@@ -909,44 +909,45 @@ const P1 = [
  inst:{en:"Kuwait University", ar:"جامعة الكويت"},
  prog:{en:"Engineering and Petroleum, and Architecture", ar:"الهندسة والبترول، والعمارة"},
  nat:{min:80, tracks:["sci"]},
- note:{en:"Equivalent average weighting for Engineering: 65% certificate, 15% English, 20% Maths. This is the heaviest Maths weighting in the university. Architecture additionally requires <b>80% in the English aptitude test and 75% in the Maths aptitude test</b>.",
-       ar:"أوزان المعدل المكافئ للهندسة: ٦٥٪ للشهادة و١٥٪ للإنجليزية و٢٠٪ للرياضيات، وهو أعلى وزن للرياضيات في الجامعة. والعمارة تشترط إضافة إلى ذلك <b>٨٠٪ في اختبار القدرات الإنجليزية و٧٥٪ في اختبار القدرات الرياضية</b>."},
+ note:{en:"Equivalent average weighting for Engineering: 65% certificate, 15% English, 20% Maths. This is the heaviest Maths weighting in the university. Architecture is weighted 70% certificate, 15% English and 15% Maths. The guide prints aptitude minimums of 80% in English and 75% in Maths for students transferring into Architecture, and none for direct admission.",
+      ar:"أوزان المعدل المكافئ للهندسة: ٦٥٪ للشهادة و١٥٪ للإنجليزية و٢٠٪ للرياضيات، وهو أعلى وزن للرياضيات في الجامعة. والعمارة أوزانها ٧٠٪ للشهادة و١٥٪ للإنجليزية و١٥٪ للرياضيات. ويطبع الدليل حدًا أدنى في اختبار القدرات قدره ٨٠٪ في الإنجليزية و٧٥٪ في الرياضيات للمحولين إلى العمارة، ولا يطبع حدًا للقبول المباشر."},
  eng:{en:"Compulsory aptitude tests in English and Mathematics.", ar:"اختبارا قدرات إلزاميان في الإنجليزية والرياضيات."},
  url:"https://portal.ku.edu.kw/manuals/admission/en/ku_admission_rules.pdf"},
 
 {id:"ku-sci", ct:"kw",
  inst:{en:"Kuwait University", ar:"جامعة الكويت"},
  prog:{en:"Science and Life Sciences", ar:"العلوم وعلوم الحياة"},
- nat:{min:78, tracks:["sci"]},
- note:{en:"Science track only. The 78% figure is the university's general statement for the lower threshold group and should be confirmed against the current admission guide.",
-       ar:"للمسار العلمي فقط. ورقم ٧٨٪ هو ما تذكره الجامعة عمومًا للفئة الأدنى ويجب تأكيده من دليل القبول الحالي."},
+ nat:{min:70, tracks:["sci"]},
+ note:{en:"Science track. The admission guide for 2026 to 2027 prints a general threshold of 70% for the science track, and says applicants between 70% and 75% may be deferred to the second semester. Life Sciences is weighted 70% certificate, 15% English and 15% Maths, and the guide prints no weights for the College of Science.",
+      ar:"للمسار العلمي. يطبع دليل القبول لعام ٢٠٢٦ إلى ٢٠٢٧ حدًا عامًا قدره ٧٠٪ للقسم العلمي، ويذكر أن من معدلهم بين ٧٠٪ و٧٥٪ قد يؤجل قبولهم إلى الفصل الثاني. وأوزان علوم الحياة ٧٠٪ للشهادة و١٥٪ للإنجليزية و١٥٪ للرياضيات، ولا يطبع الدليل أوزانًا لكلية العلوم."},
  url:"https://portal.ku.edu.kw/manuals/admission/en/ku_admission_rules.pdf"},
 
 {id:"ku-bus", ct:"kw",
  inst:{en:"Kuwait University", ar:"جامعة الكويت"},
  prog:{en:"Administrative Sciences", ar:"العلوم الإدارية"},
- nat:{min:78, tracks:["sci","lit"]},
- note:{en:"This is the one college that accepts both the science and the literary track. Equivalent average: 70% certificate, 15% English, 15% Maths, and you must score <b>40% or above in the English aptitude test</b>.",
-       ar:"هذه الكلية الوحيدة التي تقبل المسارين العلمي والأدبي. المعدل المكافئ: ٧٠٪ للشهادة و١٥٪ للإنجليزية و١٥٪ للرياضيات، ويشترط <b>٤٠٪ فأعلى في اختبار القدرات الإنجليزية</b>."},
+ nat:{min:70, mins:{lit:78}, tracks:["sci","lit"]},
+ note:{en:"This college accepts both the science and the literary track. The guide prints a general threshold of 70% for the science track and 78% for the literary track. Equivalent average: 70% certificate, 15% English, 15% Maths, and you must score <b>40% or above in the English aptitude test</b>.",
+      ar:"تقبل هذه الكلية المسارين العلمي والأدبي. ويطبع الدليل حدًا عامًا قدره ٧٠٪ للقسم العلمي و٧٨٪ للقسم الأدبي. المعدل المكافئ: ٧٠٪ للشهادة و١٥٪ للإنجليزية و١٥٪ للرياضيات، ويشترط <b>٤٠٪ فأعلى في اختبار القدرات الإنجليزية</b>."},
  url:"https://portal.ku.edu.kw/manuals/admission/en/ku_admission_rules.pdf"},
 
 {id:"ku-lit", ct:"kw",
  inst:{en:"Kuwait University", ar:"جامعة الكويت"},
  prog:{en:"Law, Arts, Sharia and Islamic Studies, Social Sciences", ar:"الحقوق والآداب والشريعة والدراسات الإسلامية والعلوم الاجتماعية"},
- nat:{min:78, tracks:["lit"]},
- note:{en:"<b>Literary track only.</b> A science track student cannot enter these colleges at Kuwait University. The certificate carries between 65% and 90% of the equivalent average here, with an Arabic or English aptitude component of 10% to 15%.",
-       ar:"<b>للمسار الأدبي فقط.</b> ولا يمكن لطالب المسار العلمي دخول هذه الكليات في جامعة الكويت. وتمثل الشهادة هنا بين ٦٥٪ و٩٠٪ من المعدل المكافئ، مع مكوّن قدرات في العربية أو الإنجليزية بين ١٠٪ و١٥٪."},
+ nat:{min:78, tracks:["lit","sci"]},
+ note:{en:"These colleges admit literary track graduates, and science track graduates who reach the literary minimum of 78%. Applicants between 78% and 80% may be deferred to the second semester. The certificate carries 85% to 90% of the equivalent average in Arts, Sharia and Social Sciences, with an Arabic or English aptitude component of 10% to 15%.",
+      ar:"تقبل هذه الكليات خريجي القسم الأدبي، وخريجي القسم العلمي بشرط حصولهم على النسبة الدنيا لقبول القسم الأدبي وهي ٧٨٪. ومن معدلهم بين ٧٨٪ و٨٠٪ قد يؤجل قبولهم إلى الفصل الثاني. وتمثل الشهادة ٨٥٪ إلى ٩٠٪ من المعدل المكافئ في الآداب والشريعة والعلوم الاجتماعية، مع مكوّن قدرات في العربية أو الإنجليزية بين ١٠٪ و١٥٪."},
  url:"https://portal.ku.edu.kw/manuals/admission/en/ku_admission_rules.pdf"},
 
 {id:"ku-intl", ct:"kw",
  inst:{en:"Kuwait University", ar:"جامعة الكويت"},
  prog:{en:"How a non Kuwaiti curriculum is read", ar:"كيف تُقرأ المناهج غير الكويتية"},
  nat:{min:null, tracks:[]},
- alevel:{en:"At least <b>eight courses</b>, of which two or more at Advanced level, all at grade C or higher, with the certificate equated by the competent authorities.",
-         ar:"ثماني مواد على الأقل، منها اثنتان أو أكثر في المستوى المتقدم، جميعها بتقدير C فأعلى، مع معادلة الشهادة من الجهات المختصة."},
- ib:{min:null, en:"Grade 6 or above at Standard Level, or 5 or above at Higher Level.", ar:"درجة ٦ فأعلى في المستوى العادي، أو ٥ فأعلى في المستوى العالي."},
- us:{min:null, en:"<b>The most concrete subject rule in the region.</b> To be treated as a science track graduate you must have passed Biology, Chemistry, Algebra II, Physics and Calculus. Without all five you are not a science track applicant, whatever your GPA. Advanced Placement counts at 3 points or more. The recognized cumulative GPA is capped at 4.0.",
-     ar:"<b>أوضح شرط مواد في المنطقة.</b> لتُعامَل خريج مسار علمي يجب أن تكون قد اجتزت الأحياء والكيمياء والجبر ٢ والفيزياء والتفاضل والتكامل. ودون هذه الخمس لست متقدمًا في المسار العلمي مهما كان معدلك. وتُحتسب مواد الوضع المتقدم بثلاث نقاط فأكثر. والمعدل التراكمي المعترف به بحد أقصى ٤٫٠."},
+ alevel:{en:"At least <b>eight courses</b>, two or more of them at Advanced level. A course counts at grade C or higher, and the guide allows one course at grade D. The certificate must be equated by the competent authorities.",
+      ar:"ثمانية مقررات على الأقل، منها اثنان أو أكثر في المستوى المتقدم. ويُحتسب المقرر بتقدير C فأعلى، ويجيز الدليل احتساب مقرر واحد فقط بتقدير D. ويجب معادلة الشهادة من الجهات المختصة."},
+ ib:{min:null, en:"The guide prints no admission rule for the IB. It prints course credit only, at 6 or above at Standard Level or 5 or above at Higher Level, so ask the university how your diploma is read.",
+      ar:"لا يطبع الدليل قاعدة قبول للبكالوريا الدولية. ويطبع معادلة المقررات فقط، بدرجة ٦ فأعلى في المستوى العادي أو ٥ فأعلى في المستوى العالي، فاسأل الجامعة كيف تُقرأ شهادتك."},
+ us:{min:null, en:"<b>The most concrete subject rule in the region.</b> To be treated as a science track graduate you must have passed Biology, Chemistry, Algebra II, Physics, and Pre-Calculus or Calculus. A student missing one of them may be admitted and must pass it within a semester. Advanced Placement counts for credit at 3 points or more. The recognized cumulative GPA is capped at 4.0.",
+      ar:"<b>أوضح شرط مواد في المنطقة.</b> لتُعامَل خريج مسار علمي يجب أن تكون قد اجتزت الأحياء والكيمياء والجبر ٢ والفيزياء وما قبل التفاضل أو التفاضل والتكامل. ومن ينقصه مقرر واحد منها قد يُقبل وعليه اجتيازه خلال فصل دراسي. وتُحتسب مواد الوضع المتقدم للمعادلة بثلاث نقاط فأكثر. والمعدل التراكمي المعترف به بحد أقصى ٤٫٠."},
  url:"https://portal.ku.edu.kw/manuals/admission/en/ku_admission_rules.pdf"},
 
 {id:"gust", ct:"kw",
@@ -1090,14 +1091,14 @@ const P2 = [
  inst:{en:"United Arab Emirates University", ar:"جامعة الإمارات العربية المتحدة"},
  prog:{en:"Medicine, MD", ar:"الطب، بكالوريوس الطب والجراحة"},
  nat:{min:90, tracks:["sci"]},
- note:{en:"You need <b>90% in Mathematics and 90% in two of Chemistry, Biology and Physics</b>, and an overall average as well: the MD page prints 90% for the Advanced Stream and the Advanced Technical High School, 85% for the Elite Track and for SABIS, 90% or a 3.5 of 4 for the American diploma, and 28 points for the IB. Fall intake only. <b>The page prints that Medicine is not available to General Stream graduates, and marks the Applied Technology schools as not applicable.</b> You must also pass the MD Entrance Exam, which is 100 multiple choice questions in 150 minutes and is offered once only, and the Multiple Mini Interviews. The NAPO deadline printed on the page is 31 March 2026 and has passed, with no date yet published for the next cycle.",
-      ar:"تحتاج <b>٩٠٪ في الرياضيات و٩٠٪ في اثنتين من الكيمياء والأحياء والفيزياء</b>، ومعدلًا عامًا كذلك: تطبع صفحة الطب ٩٠٪ للمسار المتقدم ولمدرسة التقنية الثانوية المتقدمة، و٨٥٪ لمسار النخبة ولنظام سابيس، و٩٠٪ أو معدل ٣٫٥ من ٤ للدبلوم الأمريكي، و٢٨ نقطة للبكالوريا الدولية. والقبول في الفصل الأول فقط. <b>وتطبع الصفحة أن الطب غير متاح لخريجي المسار العام، وتضع أمام مدارس التكنولوجيا التطبيقية أنه لا ينطبق.</b> ويجب أيضًا اجتياز اختبار القبول للطب، وهو مئة سؤال اختيار من متعدد في ١٥٠ دقيقة يُعقد مرة واحدة فقط، والمقابلات القصيرة المتعددة. وموعد نابو المطبوع على الصفحة هو ٣١ مارس ٢٠٢٦ وقد مضى، ولم يُنشر بعد موعد للدورة القادمة."},
+ note:{en:"You need <b>90% in Mathematics and 90% in two of Chemistry, Biology and Physics</b>, and an overall average as well: the MD page prints 90% for the Advanced Stream and the Advanced Technical High School, 85% for the Elite Track and for SABIS, 90% or a 3.5 of 4 for the American diploma, and 28 points for the IB. Fall intake only. <b>The admission page prints General Track and Applied Track graduates, or their equivalent, as not eligible.</b> You must also pass the MD Entrance Exam, which is 100 multiple choice questions in 150 minutes and is offered once only, and the Multiple Mini Interviews. The NAPO deadline printed on the page is 31 March 2026 and has passed, with no date yet published for the next cycle.",
+      ar:"تحتاج <b>٩٠٪ في الرياضيات و٩٠٪ في اثنتين من الكيمياء والأحياء والفيزياء</b>، ومعدلًا عامًا كذلك: تطبع صفحة الطب ٩٠٪ للمسار المتقدم ولمدرسة التقنية الثانوية المتقدمة، و٨٥٪ لمسار النخبة ولنظام سابيس، و٩٠٪ أو معدل ٣٫٥ من ٤ للدبلوم الأمريكي، و٢٨ نقطة للبكالوريا الدولية. والقبول في الفصل الأول فقط. <b>وتطبع صفحة القبول أن خريجي المسار العام والمسار التطبيقي أو ما يعادلهما غير مؤهلين.</b> ويجب أيضًا اجتياز اختبار القبول للطب، وهو مئة سؤال اختيار من متعدد في ١٥٠ دقيقة يُعقد مرة واحدة فقط، والمقابلات القصيرة المتعددة. وموعد نابو المطبوع على الصفحة هو ٣١ مارس ٢٠٢٦ وقد مضى، ولم يُنشر بعد موعد للدورة القادمة."},
  alevel:{en:"A-level B in Mathematics and in two sciences.", ar:"تقدير B في المستوى المتقدم في الرياضيات وفي مادتين علميتين."},
  ib:{min:null, en:"IB Higher Level 5 in Mathematics and in two sciences.", ar:"المستوى العالي بدرجة ٥ في الرياضيات وفي مادتين علميتين."},
  us:{min:null, en:"SAT Maths 590, or Advanced Placement Maths at 4.", ar:"سات رياضيات ٥٩٠، أو الوضع المتقدم في الرياضيات بدرجة ٤."},
  eng:{en:"90% in secondary English, or IELTS Academic 5.5, or TOEFL ITP 525, or TOEFL iBT 70.",
       ar:"٩٠٪ في إنجليزية الثانوية، أو آيلتس أكاديمي ٥٫٥، أو توفل ورقي ٥٢٥، أو توفل إنترنت ٧٠."},
- url:"https://www.uaeu.ac.ae/en/admission/"},
+ url:"https://www.uaeu.ac.ae/en/admission/undergraduate-admissions-current-student.shtml"},
 
 {id:"uaeu-eng", ct:"ae",
  inst:{en:"United Arab Emirates University", ar:"جامعة الإمارات العربية المتحدة"},
@@ -1110,7 +1111,7 @@ const P2 = [
  us:{min:null, en:"SAT Maths 555, or Advanced Placement Maths at 3.", ar:"سات رياضيات ٥٥٥، أو الوضع المتقدم في الرياضيات بدرجة ٣."},
  eng:{en:"80% in secondary English, or IELTS Academic 5.0, or TOEFL ITP 500, or TOEFL iBT 61.",
       ar:"٨٠٪ في إنجليزية الثانوية، أو آيلتس أكاديمي ٥٫٠، أو توفل ورقي ٥٠٠، أو توفل إنترنت ٦١."},
- url:"https://www.uaeu.ac.ae/en/admission/"},
+ url:"https://www.uaeu.ac.ae/en/admission/undergraduate-admissions-current-student.shtml"},
 
 {id:"uaeu-bus", ct:"ae",
  inst:{en:"United Arab Emirates University", ar:"جامعة الإمارات العربية المتحدة"},
@@ -1120,7 +1121,7 @@ const P2 = [
        ar:"الأعمال تحتاج ٨٠٪ في الرياضيات. والعلوم الإنسانية والاجتماعية والتربية لا تشترط مواد وتعطي الأولوية للمعدلات الأعلى. والقانون يحتاج ٧٠٪ في الرياضيات و٨٠٪ في العربية، أو ٥٫٥ في اختبار العين للغة العربية."},
  eng:{en:"80% in secondary English, or IELTS Academic 5.0, or TOEFL ITP 500, or TOEFL iBT 61.",
       ar:"٨٠٪ في إنجليزية الثانوية، أو آيلتس أكاديمي ٥٫٠، أو توفل ورقي ٥٠٠، أو توفل إنترنت ٦١."},
- url:"https://www.uaeu.ac.ae/en/admission/"},
+ url:"https://www.uaeu.ac.ae/en/admission/undergraduate-admissions-current-student.shtml"},
 
 {id:"zu", ct:"ae",
  inst:{en:"Zayed University", ar:"جامعة زايد"},
@@ -1146,9 +1147,9 @@ const P2 = [
 {id:"qu-med", ct:"qa",
  inst:{en:"Qatar University", ar:"جامعة قطر"},
  prog:{en:"Medicine and Dental Medicine", ar:"الطب وطب الأسنان"},
- nat:{min:85, tracks:["sci"]},
- note:{en:"Scientific stream only. The university states plainly that minimum scores do not guarantee admission and may change, and it does not publish competitive cut-offs for medicine, dentistry or pharmacy.",
-       ar:"للمسار العلمي فقط. وتذكر الجامعة صراحة أن الحدود الدنيا لا تضمن القبول وقد تتغير، ولا تنشر حدود القبول التنافسية للطب أو طب الأسنان أو الصيدلة."},
+ nat:{min:90, tracks:["sci"]},
+ note:{en:"Scientific stream only. <b>The floor rises to 90% for applicants from Fall 2027</b>, from 85% for applicants until Spring 2027. Every applicant must also meet the English and mathematics minimums to apply: SAT Maths 530, ACT 21 or 200 on the university's own mathematics test. The university states that meeting the minimum does not guarantee a place.",
+      ar:"للمسار العلمي فقط. <b>يرتفع الحد الأدنى إلى ٩٠٪ للمتقدمين ابتداءً من خريف ٢٠٢٧</b>، بعد أن كان ٨٥٪ للمتقدمين حتى ربيع ٢٠٢٧. وعلى كل متقدم كذلك استيفاء الحد الأدنى في الإنجليزية والرياضيات للتقديم: سات رياضيات ٥٣٠ أو أكت ٢١ أو ٢٠٠ في اختبار الرياضيات بالجامعة. وتذكر الجامعة أن استيفاء الحد الأدنى لا يضمن مقعدًا."},
  eng:{en:"IELTS 6.0 or above, or TOEFL iBT 68 or above, or TOEFL 520 on the non internet version.",
       ar:"آيلتس ٦٫٠ فأعلى، أو توفل إنترنت ٦٨ فأعلى، أو توفل ٥٢٠ في النسخة غير الإلكترونية."},
  url:"https://www.qu.edu.qa/en-us/students/admission/undergraduate/"},
@@ -1157,17 +1158,17 @@ const P2 = [
  inst:{en:"Qatar University", ar:"جامعة قطر"},
  prog:{en:"Pharmacy, Health Sciences, Nursing", ar:"الصيدلة والعلوم الصحية والتمريض"},
  nat:{min:80, tracks:["sci"]},
- note:{en:"Pharmacy needs 80%. Health Sciences and Nursing need 70%, but all three are scientific stream only. A technological or humanities stream student is locked out.",
-       ar:"الصيدلة تحتاج ٨٠٪. والعلوم الصحية والتمريض تحتاجان ٧٠٪، لكن الثلاثة للمسار العلمي فقط. وطالب المسار التقني أو الإنساني مستبعد."},
+ note:{en:"Scientific stream only for all three. Pharmacy needs 80%. <b>Health Sciences and Nursing rise to 75% for applicants from Fall 2027</b>, from 70% until Spring 2027. Non Qatari applicants must meet the English and mathematics minimums to apply, and Qatari applicants who do not meet them can enter the Foundation Program.",
+      ar:"للمسار العلمي فقط في الكليات الثلاث. الصيدلة تحتاج ٨٠٪. <b>وترتفع العلوم الصحية والتمريض إلى ٧٥٪ للمتقدمين ابتداءً من خريف ٢٠٢٧</b>، بعد أن كانت ٧٠٪ حتى ربيع ٢٠٢٧. وعلى غير القطريين استيفاء الحد الأدنى في الإنجليزية والرياضيات للتقديم، أما القطريون الذين لا يستوفونه فيمكنهم الالتحاق بالبرنامج التأسيسي."},
  eng:{en:"IELTS 5.5 or above, or TOEFL iBT 61 or above.", ar:"آيلتس ٥٫٥ فأعلى، أو توفل إنترنت ٦١ فأعلى."},
  url:"https://www.qu.edu.qa/en-us/students/admission/undergraduate/"},
 
 {id:"qu-eng", ct:"qa",
  inst:{en:"Qatar University", ar:"جامعة قطر"},
  prog:{en:"Engineering", ar:"الهندسة"},
- nat:{min:70, tracks:["sci","tech"]},
- note:{en:"Scientific stream, and the technological stream too, except for Chemical Engineering. The humanities stream is not accepted.",
-       ar:"المسار العلمي، والمسار التقني أيضًا، عدا الهندسة الكيميائية. والمسار الإنساني غير مقبول."},
+ nat:{min:75, tracks:["sci","tech"]},
+ note:{en:"<b>The floor rises to 75% for applicants from Fall 2027</b>, from 70% until Spring 2027. Scientific stream, and the technological stream too, except for Chemical Engineering. The humanities stream is not accepted.",
+      ar:"<b>يرتفع الحد الأدنى إلى ٧٥٪ للمتقدمين ابتداءً من خريف ٢٠٢٧</b>، بعد أن كان ٧٠٪ حتى ربيع ٢٠٢٧. المسار العلمي، والمسار التقني أيضًا، عدا الهندسة الكيميائية. والمسار الإنساني غير مقبول."},
  eng:{en:"University wide competency: TOEFL iBT 61, or IELTS Academic 5.5, or the university's own Accuplacer ESL at 400 aggregate with 100 in Reading Skills and 100 in Language in Use.",
       ar:"الكفاءة العامة بالجامعة: توفل إنترنت ٦١، أو آيلتس أكاديمي ٥٫٥، أو اختبار أكيوبلاسر بالجامعة بمجموع ٤٠٠ مع ١٠٠ في مهارات القراءة و١٠٠ في استخدام اللغة."},
  url:"https://www.qu.edu.qa/en-us/students/admission/undergraduate/"},
@@ -1175,11 +1176,11 @@ const P2 = [
 {id:"qu-other", ct:"qa",
  inst:{en:"Qatar University", ar:"جامعة قطر"},
  prog:{en:"Arts and Sciences, Business and Economics, Education, Law, Sharia, Sport Sciences", ar:"الآداب والعلوم والأعمال والاقتصاد والتربية والقانون والشريعة وعلوم الرياضة"},
- nat:{min:70, tracks:["sci","lit","com","tech"]},
- note:{en:"70% and open to all streams, with one catch: the <b>sciences side</b> of Arts and Sciences takes scientific and technological streams only. Arts programs, Business, Law, Sharia and Sport Sciences take every stream.",
-       ar:"٧٠٪ ومفتوحة لجميع المسارات، مع استثناء واحد: <b>الجانب العلمي</b> في كلية الآداب والعلوم يقبل المسارين العلمي والتقني فقط. أما برامج الآداب والأعمال والقانون والشريعة وعلوم الرياضة فتقبل جميع المسارات."},
- note2:{en:"If you miss the 70% or are in the wrong stream there is a published exception route based on ACT Maths 24, or SAT Maths 550 on the old version or 570 on the new one.",
-        ar:"إن لم تبلغ ٧٠٪ أو كنت في المسار الخطأ فهناك مسار استثناء منشور يعتمد على أكت رياضيات ٢٤، أو سات رياضيات ٥٥٠ في النسخة القديمة أو ٥٧٠ في الجديدة."},
+ nat:{min:75, tracks:["sci","lit","com","tech"]},
+ note:{en:"<b>The floor rises to 75% for applicants from Fall 2027</b>, from 70% until Spring 2027. These colleges are open to all streams, with one catch: the <b>sciences side</b> of Arts and Sciences takes the scientific stream, and the technological stream only after passing the college requirements. Arts programs, Business, Law, Sharia and Sport Sciences take every stream.",
+      ar:"<b>يرتفع الحد الأدنى إلى ٧٥٪ للمتقدمين ابتداءً من خريف ٢٠٢٧</b>، بعد أن كان ٧٠٪ حتى ربيع ٢٠٢٧. وهذه الكليات مفتوحة لجميع المسارات، مع استثناء واحد: <b>الجانب العلمي</b> في كلية الآداب والعلوم يقبل المسار العلمي، ويقبل المسار التقني بعد اجتياز متطلبات الكلية فقط. أما برامج الآداب والأعمال والقانون والشريعة وعلوم الرياضة فتقبل جميع المسارات."},
+ note2:{en:"If you miss the required percentage or are in the wrong stream there is a published exception route based on ACT Maths 24, or SAT Maths 550 on the old version or 570 on the new one.",
+      ar:"إن لم تبلغ النسبة المطلوبة أو كنت في المسار الخطأ فهناك مسار استثناء منشور يعتمد على أكت رياضيات ٢٤، أو سات رياضيات ٥٥٠ في النسخة القديمة أو ٥٧٠ في الجديدة."},
  eng:{en:"TOEFL iBT 61, or IELTS Academic 5.5, or Accuplacer ESL 400. Otherwise you enter the Foundation Program.",
       ar:"توفل إنترنت ٦١، أو آيلتس أكاديمي ٥٫٥، أو أكيوبلاسر ٤٠٠. وإلا فتلتحق بالبرنامج التأسيسي."},
  url:"https://www.qu.edu.qa/en-us/students/admission/undergraduate/"},
@@ -1204,18 +1205,18 @@ const P2 = [
  inst:{en:"University of Doha for Science and Technology", ar:"جامعة الدوحة للعلوم والتكنولوجيا"},
  prog:{en:"Diplomas and bachelor's degrees", ar:"الدبلومات ودرجات البكالوريوس"},
  nat:{min:60, tracks:["sci","lit","com","tech"]},
- note:{en:"60% overall, and a final year mathematics course is required. Engineering and Computing need an additional final year science or technology course. Health Sciences need Chemistry and Biology at 60% or above. The university's own placement tests are set at 65 for English and 60 for Mathematics. Figures come from a document dated 2024, so confirm.",
-       ar:"٦٠٪ عام، ويُشترط مقرر رياضيات في السنة النهائية. والهندسة والحوسبة تحتاجان مقررًا علميًا أو تقنيًا إضافيًا في السنة النهائية. والعلوم الصحية تحتاج الكيمياء والأحياء بنسبة ٦٠٪ فأعلى. واختبارات التحديد بالجامعة محددة عند ٦٥ للإنجليزية و٦٠ للرياضيات. والأرقام من وثيقة بتاريخ ٢٠٢٤ فتأكد."},
- eng:{en:"IELTS 5.0 overall, or TOEFL iBT 49, or SAT 480 or above, or Accuplacer 400 with 100 in Reading and Language in Use. IELTS, TOEFL and Accuplacer are valid two years, SAT three years.",
-      ar:"آيلتس ٥٫٠ عام، أو توفل إنترنت ٤٩، أو سات ٤٨٠ فأعلى، أو أكيوبلاسر ٤٠٠ مع ١٠٠ في القراءة واستخدام اللغة. وصلاحية آيلتس وتوفل وأكيوبلاسر سنتان، وسات ثلاث سنوات."},
- url:"https://www.udst.edu.qa/admissions"},
+ note:{en:"60% overall in Grade 12, and 60% in each Grade 12 subject your program requires. To start a degree directly you need 65 on the university's English placement test and 60 on its mathematics placement test. Below those you may be considered for the Foundation program, <b>but an English placement score below 35 means no admission at all, Foundation included</b>. Letter grades and IB points are converted to percentages by the university's own method. Read on 15 December 2026.",
+      ar:"٦٠٪ عام في الصف الثاني عشر، و٦٠٪ في كل مادة يشترطها برنامجك من مواد الصف الثاني عشر. وللبدء في الدرجة مباشرة تحتاج ٦٥ في اختبار تحديد مستوى الإنجليزية بالجامعة و٦٠ في اختبار الرياضيات. ودون ذلك قد يُنظر في قبولك بالبرنامج التأسيسي، <b>لكن درجة دون ٣٥ في اختبار الإنجليزية تعني عدم القبول إطلاقًا، حتى في التأسيسي</b>. وتحوّل الجامعة التقديرات الحرفية ونقاط البكالوريا الدولية إلى نسب مئوية بطريقتها المعتمدة. قُرئت في ١٥ ديسمبر ٢٠٢٦."},
+ eng:{en:"In place of the English placement test: IELTS Academic 5.0 with no band below 5.0, or TOEFL iBT 49 with no section below 12, or SAT English 480. In place of the mathematics test: SAT Mathematics 480 or ACT Mathematics 19, which do not replace Grade 12 mathematics. The page also prints a higher set of placement 70, IELTS 6.0 or TOEFL iBT 72, so check which applies to your program.",
+      ar:"بدلًا من اختبار تحديد مستوى الإنجليزية: آيلتس أكاديمي ٥٫٠ دون نزول أي قسم عن ٥٫٠، أو توفل إنترنت ٤٩ دون نزول أي قسم عن ١٢، أو سات إنجليزية ٤٨٠. وبدلًا من اختبار الرياضيات: سات رياضيات ٤٨٠ أو أكت رياضيات ١٩، وهما لا يغنيان عن رياضيات الصف الثاني عشر. وتطبع الصفحة كذلك مجموعة أعلى هي ٧٠ في اختبار التحديد أو آيلتس ٦٫٠ أو توفل إنترنت ٧٢، فتأكد أيهما ينطبق على برنامجك."},
+ url:"https://www.udst.edu.qa/admissions-requirements"},
 
 {id:"ec-georgetown", ct:"qa",
  inst:{en:"Georgetown University in Qatar", ar:"جامعة جورجتاون في قطر"},
  prog:{en:"Foreign Service, Education City", ar:"الخدمة الخارجية، المدينة التعليمية"},
  nat:{min:null, tracks:["sci","lit","com"]},
- note:{en:"No minimum secondary percentage is published. A strong mathematics background is described as essential because the curriculum has three required economics courses. Minimum twelve years of formal education. Early Action closes 1 November and Regular Decision 15 January, with no spring intake.",
-       ar:"لا تُنشر نسبة ثانوية دنيا. ويُوصف أساس الرياضيات القوي بأنه ضروري لأن المنهج يتضمن ثلاثة مقررات اقتصاد إلزامية. ويشترط اثنتا عشرة سنة تعليم نظامي على الأقل. ويغلق القبول المبكر في ١ نوفمبر والعادي في ١٥ يناير، ولا يوجد قبول في الفصل الثاني."},
+ note:{en:"No minimum secondary percentage is published. A strong mathematics background is described as essential because the curriculum has three required economics courses. Minimum twelve years of formal education. For Fall 2027 entry, Early Action closed on 1 November 2026 and Regular Decision closes on 15 January 2027.",
+       ar:"لا تُنشر نسبة ثانوية دنيا. ويُوصف أساس الرياضيات القوي بأنه ضروري لأن المنهج يتضمن ثلاثة مقررات اقتصاد إلزامية. ويشترط اثنتا عشرة سنة تعليم نظامي على الأقل. وللقبول في خريف ٢٠٢٧ أُغلق القبول المبكر في ١ نوفمبر ٢٠٢٦ ويغلق القبول العادي في ١٥ يناير ٢٠٢٧."},
  alevel:{en:"Minimum three A-level subjects. Mathematics plus one reading and writing intensive course recommended. Around eight or nine IGCSE subjects recommended as a foundation.",
          ar:"ثلاث مواد على الأقل في المستوى المتقدم. ويُستحسن الرياضيات مع مقرر مكثف في القراءة والكتابة. ويُستحسن نحو ثماني أو تسع مواد IGCSE كأساس."},
  ib:{min:null, en:"Diploma accepted with no specific subject requirements. English language or literature and mathematics strongly recommended.",
@@ -1229,8 +1230,8 @@ const P2 = [
  inst:{en:"Carnegie Mellon University in Qatar", ar:"جامعة كارنيجي ميلون في قطر"},
  prog:{en:"Computing, Business Administration, Biological Sciences, Education City", ar:"الحوسبة وإدارة الأعمال والعلوم البيولوجية، المدينة التعليمية"},
  nat:{min:null, tracks:["sci","lit","com"]},
- note:{en:"<b>SAT or ACT is required if you intend to study Artificial Intelligence or Computer Science.</b> For other majors the requirement depends on your major choice and your school curriculum. No minimum scores are published. Computing applicants enter a common first year and choose between AI and Computer Science at the end of it. Early Decision 1 November, Regular 15 January.",
-       ar:"<b>سات أو أكت مطلوب إن كنت تنوي دراسة الذكاء الاصطناعي أو علوم الحاسوب.</b> ولبقية التخصصات يعتمد الاشتراط على تخصصك ومنهجك المدرسي. ولا تُنشر حدود دنيا للدرجات. ويدخل طلبة الحوسبة سنة أولى مشتركة ثم يختارون بين الذكاء الاصطناعي وعلوم الحاسوب في نهايتها. القبول المبكر ١ نوفمبر والعادي ١٥ يناير."},
+ note:{en:"<b>SAT or ACT is required if you intend to study Artificial Intelligence or Computer Science.</b> For other majors the requirement depends on your major choice and your school curriculum. No minimum scores are published. Computing applicants enter a common first year and choose between AI and Computer Science at the end of it. Regular Decision for 2027 admission closes on 15 January 2027.",
+       ar:"<b>سات أو أكت مطلوب إن كنت تنوي دراسة الذكاء الاصطناعي أو علوم الحاسوب.</b> ولبقية التخصصات يعتمد الاشتراط على تخصصك ومنهجك المدرسي. ولا تُنشر حدود دنيا للدرجات. ويدخل طلبة الحوسبة سنة أولى مشتركة ثم يختارون بين الذكاء الاصطناعي وعلوم الحاسوب في نهايتها. ويغلق القبول العادي لعام ٢٠٢٧ في ١٥ يناير ٢٠٢٧."},
  eng:{en:"TOEFL, IELTS or Duolingo required unless waived, with no published minimum. Waived at SAT Reading and Writing 600, or ACT English and Reading both 26.",
       ar:"توفل أو آيلتس أو دولينغو مطلوب ما لم يُعفَ منه، دون حد أدنى منشور. ويُعفى منه بسات قراءة وكتابة ٦٠٠، أو أكت إنجليزية وقراءة ٢٦ لكل منهما."},
  url:"https://www.qatar.cmu.edu/admission/"},
@@ -1482,7 +1483,7 @@ const UI = {
   link:"Official page",
   eqT:"Will your certificate be recognized?",
   gateT:"The tests you must sit",
-  lastT:"The RCSI Bahrain, University of Bahrain, Bahrain Polytechnic, King Saud University, UAE University medicine and German University of Technology entries were reread on 14 December 2026. The Kuwait and Qatar entries were spot checked on 28 September 2026. Everything else dates from 8 August 2026.",
+  lastT:"The RCSI Bahrain, University of Bahrain, Bahrain Polytechnic, King Saud University, UAE University and German University of Technology entries were reread on 14 December 2026, and the Qatar University, University of Doha for Science and Technology, Kuwait University, Georgetown and Carnegie Mellon entries on 15 December 2026. The other Kuwait and Qatar entries were spot checked on 28 September 2026. Everything else dates from 8 August 2026.",
   last:"Every figure on this page was taken from the institution's or ministry's own page on the date given above for it. Requirements change every year, several of the sources contradict each other, and some institutions publish nothing at all. Where a figure could not be verified this page says so instead of guessing. Confirm everything with the institution before you rely on it. This is a guide, not an admissions decision.",
   disc:"This tool is not affiliated with any institution listed, does not process applications, and cannot tell you whether you will be admitted.",
   foot:'Prepared by <a href="https://www.saqeralkhalifa.com">Dr. Saqer AlKhalifa</a> · Free for all students · <a href="https://saqeralkhalifa.com/privacy/">Privacy</a>',
@@ -1528,7 +1529,7 @@ const UI = {
   link:"الصفحة الرسمية",
   eqT:"هل سيُعترف بشهادتك؟",
   gateT:"الاختبارات التي عليك أداؤها",
-  lastT:"أُعيدت قراءة مدخلات الكلية الملكية للجراحين في البحرين وجامعة البحرين وبوليتكنك البحرين وجامعة الملك سعود والطب في جامعة الإمارات والجامعة الألمانية للتكنولوجيا في ١٤ ديسمبر ٢٠٢٦. وجرى تدقيق مدخلات الكويت وقطر في ٢٨ سبتمبر ٢٠٢٦. وما سوى ذلك يعود إلى ٨ أغسطس ٢٠٢٦",
+  lastT:"أُعيدت قراءة مدخلات الكلية الملكية للجراحين في البحرين وجامعة البحرين وبوليتكنك البحرين وجامعة الملك سعود وجامعة الإمارات والجامعة الألمانية للتكنولوجيا في ١٤ ديسمبر ٢٠٢٦، ومدخلات جامعة قطر وجامعة الدوحة للعلوم والتكنولوجيا وجامعة الكويت وجورجتاون وكارنيجي ميلون في ١٥ ديسمبر ٢٠٢٦. وجرى تدقيق بقية مدخلات الكويت وقطر في ٢٨ سبتمبر ٢٠٢٦. وما سوى ذلك يعود إلى ٨ أغسطس ٢٠٢٦",
   last:"كل رقم في هذه الصفحة مأخوذ من صفحة المؤسسة أو الوزارة نفسها في التاريخ المذكور أعلاه له. والشروط تتغير كل سنة، وبعض المصادر يناقض بعضًا، وبعض المؤسسات لا تنشر شيئًا أصلًا. وحيثما تعذر التحقق من رقم تقول هذه الصفحة ذلك بدل التخمين. تأكد من كل شيء مع المؤسسة قبل الاعتماد عليه. هذا دليل لا قرار قبول.",
   disc:"هذه الأداة لا تتبع أي مؤسسة مذكورة، ولا تعالج طلبات القبول، ولا تستطيع أن تخبرك هل ستُقبل.",
   foot:'إعداد <a href="https://www.saqeralkhalifa.com">د. صقر بن سلمان آل خليفة</a> · مجاني لجميع الطلبة · <a href="https://saqeralkhalifa.com/privacy/">الخصوصية</a>',
@@ -1547,6 +1548,9 @@ const $ = id => document.getElementById(id);
 
 function fieldFor(p){ return curr === "nat" ? p.nat : (p[curr] || null); }
 
+/* A card may carry a different floor for one track, as Kuwait University does for the literary track. */
+function natMin(p){ return (p.nat && p.nat.mins && p.nat.mins[track] != null) ? p.nat.mins[track] : (p.nat ? p.nat.min : null); }
+
 function verdict(p){
   if(p.dead) return "info";
   const f = fieldFor(p);
@@ -1554,9 +1558,10 @@ function verdict(p){
     const t = p.nat && p.nat.tracks || [];
     if(!t.length) return "info";
     if(t.indexOf(track) === -1) return "blocked";
-    if(p.nat.min == null || score == null) return "info";
-    if(score >= p.nat.min) return "meet";
-    if(score >= p.nat.min - 5) return "close";
+    const mn = natMin(p);
+    if(mn == null || score == null) return "info";
+    if(score >= mn) return "meet";
+    if(score >= mn - 5) return "close";
     return "short";
   }
   if(!f) return "nodata";
@@ -1578,10 +1583,10 @@ function altBlock(p, U){
 
 function card(p, U, v){
   let b = "";
-  if(curr === "nat" && p.nat && p.nat.min != null){
+  if(curr === "nat" && p.nat && natMin(p) != null){
     const label = p.wt ? (lang === "en" ? "Published minimum weighted score" : "الحد الأدنى المنشور للدرجة الموزونة")
                        : (lang === "en" ? "Published minimum" : "الحد الأدنى المنشور");
-    b += `<div class="minrow"><span>${label}</span><b>${lang==="ar" ? arNum(p.nat.min) + "٪" : p.nat.min + "%"}</b></div>`;
+    b += `<div class="minrow"><span>${label}</span><b>${lang==="ar" ? arNum(natMin(p)) + "٪" : natMin(p) + "%"}</b></div>`;
   }
   if(curr === "nat" && p.nat && p.nat[lang]) b += `<div class="sec"><h3>${U.hWho}</h3><p>${p.nat[lang]}</p></div>`;
   b += altBlock(p, U);
