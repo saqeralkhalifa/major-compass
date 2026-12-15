@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checked": "2026-11-22",
+ "checked": "2026-12-15",
  "note": "Dated entries are verified against the employer's own page on the date shown. Month entries are the month to watch and never a promised deadline.",
  "items": [
   {
@@ -64,36 +64,6 @@
    }
   },
   {
-   "id": "snb-rowad-close",
-   "ct": "sa",
-   "kind": "closes",
-   "date": "2026-12-31",
-   "page": "internships.html",
-   "en": {
-    "t": "SNB Rowad graduate program closes",
-    "b": "The program page read on 22 November 2026 prints that applications are accepted from 1 January 2026 to 31 December 2026. It prints a twelve month learning journey that includes a blended learning program for eight months, and prints that the bank offers a competitive salary along with medical insurance. It prints no eligibility rule at all. It also prints no apply control, no application link and no application instructions, so a reader has to ask the bank directly or watch its careers pages."
-   },
-   "ar": {
-    "t": "إغلاق برنامج رواد للخريجين في البنك الأهلي السعودي",
-    "b": "تطبع صفحة البرنامج، المقروءة في ٢٢ نوفمبر ٢٠٢٦، أن الطلبات تُقبل من ١ يناير ٢٠٢٦ إلى ٣١ ديسمبر ٢٠٢٦. وتطبع أن البرنامج رحلة تعلم مدتها اثنا عشر شهرًا تتضمن برنامج تعلم مدمج لمدة ثمانية أشهر، وتطبع أن البنك يقدم راتبًا تنافسيًا مع تأمين طبي. ولا تطبع أي شرط أهلية على الإطلاق. ولا تطبع كذلك أي أداة تقديم ولا رابط تقديم ولا تعليمات تقديم، فعلى القارئ أن يسأل البنك مباشرة أو يتابع صفحات الوظائف لديه."
-   }
-  },
-  {
-   "id": "hungaricum",
-   "ct": "bh,ae,om",
-   "kind": "watch",
-   "date": "2027-01-05",
-   "page": "scholarships.html",
-   "en": {
-    "t": "Stipendium Hungaricum is a January window",
-    "b": "Open to Bahrain, UAE and Oman nationals only among the Gulf states. Check the dates on the page."
-   },
-   "ar": {
-    "t": "منحة هنغاريا نافذتها في يناير",
-    "b": "متاحة لمواطني البحرين والإمارات وعُمان فقط بين دول الخليج. راجع المواعيد في الصفحة."
-   }
-  },
-  {
    "id": "turkiye-burslari",
    "ct": "all",
    "kind": "opens",
@@ -106,6 +76,51 @@
    "ar": {
     "t": "فتح باب المنح التركية",
     "b": "من أيسر مسارات البكالوريوس الممولة بالكامل لطلبة الخليج. والفترة المنشورة تغلق في ٢٠ فبراير."
+   }
+  },
+  {
+   "id": "boutmy-close",
+   "ct": "all",
+   "kind": "closes",
+   "date": "2027-01-13",
+   "page": "scholarships.html",
+   "en": {
+    "t": "Sciences Po Emile Boutmy scholarship closes",
+    "b": "The scholarship page read on 15 December 2026 prints 13 January 2027 as the deadline for undergraduate applicants from foreign secondary schools, with results in April. You apply inside the admissions application."
+   },
+   "ar": {
+    "t": "إغلاق منحة إميل بوتمي في سيانس بو",
+    "b": "تطبع صفحة المنحة، المقروءة في ١٥ ديسمبر ٢٠٢٦، تاريخ ١٣ يناير ٢٠٢٧ آخر موعد للمتقدمين إلى البكالوريوس من مدارس ثانوية أجنبية، والنتائج في أبريل. ويكون التقديم داخل طلب القبول."
+   }
+  },
+  {
+   "id": "ucas-jan",
+   "ct": "all",
+   "kind": "closes",
+   "date": "2027-01-13",
+   "page": "scholarships.html",
+   "en": {
+    "t": "UCAS deadline for most UK undergraduate courses",
+    "b": "The UCAS dates page read on 15 December 2026 prints 13 January 2027 at 18:00 UK time as the equal consideration date for most undergraduate courses for 2027 entry."
+   },
+   "ar": {
+    "t": "موعد يوكاس لمعظم برامج البكالوريوس في بريطانيا",
+    "b": "تطبع صفحة مواعيد يوكاس، المقروءة في ١٥ ديسمبر ٢٠٢٦، تاريخ ١٣ يناير ٢٠٢٧ الساعة ١٨:٠٠ بتوقيت بريطانيا موعدًا للنظر المتساوي في معظم برامج البكالوريوس للقبول في ٢٠٢٧."
+   }
+  },
+  {
+   "id": "hungaricum",
+   "ct": "bh,ae,om",
+   "kind": "closes",
+   "date": "2027-01-15",
+   "page": "scholarships.html",
+   "en": {
+    "t": "Stipendium Hungaricum closes",
+    "b": "Open to Bahrain, UAE and Oman nationals only among the Gulf states. The application timeline read on 15 December 2026 prints 15 January 2027 for submitting the application for the 2027 to 2028 year."
+   },
+   "ar": {
+    "t": "إغلاق منحة هنغاريا",
+    "b": "متاحة لمواطني البحرين والإمارات وعُمان فقط بين دول الخليج. ويطبع الجدول الزمني للتقديم، المقروء في ١٥ ديسمبر ٢٠٢٦، تاريخ ١٥ يناير ٢٠٢٧ لتقديم الطلب لعام ٢٠٢٧ إلى ٢٠٢٨."
    }
   },
   {
