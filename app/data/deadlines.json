@@ -1,68 +1,8 @@
 {
  "version": 1,
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "note": "Dated entries are verified against the employer's own page on the date shown. Month entries are the month to watch and never a promised deadline.",
  "items": [
-  {
-   "id": "qf-almeydan-close",
-   "ct": "qa",
-   "kind": "closes",
-   "date": "2026-11-28",
-   "page": "internships.html",
-   "en": {
-    "t": "Qatar Foundation Al Meydan place closes",
-    "b": "The internships portal header read on 22 November 2026 printed browse 1 current opportunities and apply, and the single listing was a Research Assistant (intern) place with QEERI as the hiring entity, listed under Al Meydan, printing a deadline to apply of 28 November 2026. The printed rules are enrollment at one of the foundation's own universities, priority for juniors and sophomores, a grade point average of 2.0 or higher, and up to 20 hours a week in the semester or up to 40 in breaks without classes. The place is unpaid and the printed contact is almeydan@qf.org.qa. The deadline printed on the posting itself is the date that governs."
-   },
-   "ar": {
-    "t": "إغلاق مقعد الميدان في مؤسسة قطر",
-    "b": "طبعت ترويسة بوابة التدريب، المقروءة في ٢٢ نوفمبر ٢٠٢٦، عبارة تصفح ١ فرصة متاحة وتقدم، والإعلان الوحيد كان مقعد مساعد باحث (متدرب) وجهة التوظيف فيه QEERI، مدرجًا تحت الميدان، ويطبع موعدًا للتقديم في ٢٨ نوفمبر ٢٠٢٦. والشروط المطبوعة هي الانتظام في إحدى جامعات المؤسسة، وأولوية لطلبة السنة الثالثة والسنة الثانية، ومعدل تراكمي ٢٫٠ أو أعلى، وحتى ٢٠ ساعة أسبوعيًا في الفصل الدراسي أو حتى ٤٠ ساعة في فترات الانقطاع عن الدراسة. والمقعد غير مدفوع، وجهة الاتصال المطبوعة almeydan@qf.org.qa. والموعد النهائي المطبوع على الإعلان نفسه هو التاريخ الحاكم."
-   }
-  },
-  {
-   "id": "misk-local-close",
-   "ct": "sa",
-   "kind": "closes",
-   "date": "2026-11-30",
-   "page": "internships.html",
-   "en": {
-    "t": "Misk local traineeship closes",
-    "b": "The page prints an application close of 30 November 2026, applications having opened on 11 June 2026, and its enrollment status reads applications open. The criteria print Saudi nationality, and the page prints that a participant has to complete the Career Essentials Program before a placement is offered."
-   },
-   "ar": {
-    "t": "إغلاق التدريب المحلي في مؤسسة مسك",
-    "b": "تطبع الصفحة إغلاق التقديم في ٣٠ نوفمبر ٢٠٢٦، وقد فُتح التقديم في ١١ يونيو ٢٠٢٦، وحالة التسجيل المعروضة أن التقديم مفتوح. وتطبع الشروط الجنسية السعودية، وتطبع الصفحة أن على المشارك إتمام برنامج المهارات المهنية الأساسية قبل أن يُعرض عليه مقعد."
-   }
-  },
-  {
-   "id": "aoshearman-sa-close",
-   "ct": "sa",
-   "kind": "closes",
-   "date": "2026-11-30",
-   "page": "internships.html",
-   "en": {
-    "t": "A and O Shearman Riyadh cooperative scheme closes",
-    "b": "The posting prints that applications open 14 September 2026 and close on 30 November 2026 at 5pm. For students currently enrolled in an undergraduate law degree, with a national identity card or an iqama accepted."
-   },
-   "ar": {
-    "t": "إغلاق التدريب التعاوني في إيه آند أو شيرمان بالرياض",
-    "b": "يطبع الإعلان أن التقديم فُتح في ١٤ سبتمبر ٢٠٢٦ ويغلق في ٣٠ نوفمبر ٢٠٢٦ الساعة الخامسة مساءً. وهو لطلبة البكالوريوس المنتظمين في القانون، ويُقبل فيه إما الهوية الوطنية أو الإقامة."
-   }
-  },
-  {
-   "id": "zain-bahrain-close",
-   "ct": "bh",
-   "kind": "closes",
-   "date": "2026-12-03",
-   "page": "internships.html",
-   "en": {
-    "t": "Zain Bahrain vacancies close through December",
-    "b": "The careers board read on 22 November 2026 listed six vacancies, every one printed with the location Bahrain, Manama, and none of them described as an internship or a training program. The nearest printed closing date is 3 December 2026 for a cyber security manager, then 11 December 2026 for a security operations center associate, 28 December 2026 for a business to business telesales associate, and 31 December 2026 for two Zain Youth roles in consumer sales and the contact center and for an outdoor sales role. The board prints no eligibility rule. The listed set changes between readings, so check the board before applying."
-   },
-   "ar": {
-    "t": "إغلاق وظائف زين البحرين خلال ديسمبر",
-    "b": "طبعت لوحة الوظائف، المقروءة في ٢٢ نوفمبر ٢٠٢٦، ست وظائف، كل واحدة منها بموقع البحرين، المنامة، ولم تُوصف أي منها بأنها تدريب أو برنامج تدريبي. وأقرب موعد إغلاق مطبوع هو ٣ ديسمبر ٢٠٢٦ لوظيفة مدير أمن سيبراني، ثم ١١ ديسمبر ٢٠٢٦ لوظيفة مشارك في مركز عمليات الأمن، و٢٨ ديسمبر ٢٠٢٦ لوظيفة مشارك في البيع الهاتفي للشركات، و٣١ ديسمبر ٢٠٢٦ لوظيفتي زين الشباب في بيع الأفراد ومركز الاتصال ولوظيفة بيع ميداني. ولا تطبع اللوحة أي شرط أهلية. وتتغير قائمة الوظائف المعروضة بين قراءة وأخرى، فراجع اللوحة قبل التقديم."
-   }
-  },
   {
    "id": "turkiye-burslari",
    "ct": "all",
@@ -316,6 +256,36 @@
    "ar": {
     "t": "٣ نوافذ منح تستحق المتابعة في نوفمبر",
     "b": "هذه مواعيد الدورة الماضية بوصفها الشهر الذي يُتابع. افتح الدليل وتأكد من مواعيد هذا العام."
+   }
+  },
+  {
+   "id": "paaet-sem2-close",
+   "ct": "kw",
+   "kind": "closes",
+   "date": "2026-12-19",
+   "page": "entry.html",
+   "en": {
+    "t": "PAAET second semester applications close",
+    "b": "The Public Authority for Applied Education and Training prints an application window for the second semester of 2026 to 2027 on its own admission page, open from Sunday 13 December and closing Saturday 19 December 2026, read on 16 December 2026. The percentages and specializations are published as two separate documents, one for male and one for female applicants, as scanned tables, so read them at the source. The published percentages are application thresholds and not final cut offs, and the authority prints no percentage on the page itself."
+   },
+   "ar": {
+    "t": "إغلاق التقديم للفصل الثاني في الهيئة العامة للتعليم التطبيقي والتدريب",
+    "b": "تطبع الهيئة العامة للتعليم التطبيقي والتدريب على صفحة القبول لديها نافذة تقديم للفصل الثاني من ٢٠٢٦ إلى ٢٠٢٧، تفتح الأحد ١٣ ديسمبر وتغلق السبت ١٩ ديسمبر ٢٠٢٦، وقُرئت في ١٦ ديسمبر ٢٠٢٦. والنسب والتخصصات منشورة في وثيقتين منفصلتين، واحدة للبنين وأخرى للبنات، كجداول ممسوحة، فاقرأها من المصدر. والنسب المنشورة نسب تقديم لا حدود قبول نهائية، ولا تطبع الهيئة أي نسبة على الصفحة نفسها."
+   }
+  },
+  {
+   "id": "wcmq-sixyear-close",
+   "ct": "qa",
+   "kind": "closes",
+   "date": "2027-02-15",
+   "page": "entry.html",
+   "en": {
+    "t": "Weill Cornell Medicine Qatar six year program applications due",
+    "b": "The program timeline read on 16 December 2026 prints that applications should be received by 15 February 2027. SAT or ACT is required and the university states that it does not use minimum scores as absolute cut offs in screening. The last ACT sitting printed on the campus timeline before the deadline is 26 January 2027, with registration closing on 21 January 2027 at 12:00 noon. TOEFL or IELTS Academic is required unless waived, with no minimum score printed, and the waiver is 650 or above on the SAT Reading and Writing section or 30 or higher on both the ACT English and Reading sections."
+   },
+   "ar": {
+    "t": "موعد تقديم برنامج الست سنوات في وايل كورنيل للطب في قطر",
+    "b": "يطبع الجدول الزمني للبرنامج، المقروء في ١٦ ديسمبر ٢٠٢٦، أن الطلبات يجب أن تصل بحلول ١٥ فبراير ٢٠٢٧. وسات أو أكت مطلوب، وتذكر الجامعة أنها لا تستخدم حدودًا دنيا للدرجات كفواصل قاطعة عند الفرز. وآخر موعد لاختبار أكت مطبوع في جدول الحرم الجامعي قبل الموعد النهائي هو ٢٦ يناير ٢٠٢٧، ويغلق التسجيل له في ٢١ يناير ٢٠٢٧ عند الساعة ١٢:٠٠ ظهرًا. وتوفل أو آيلتس الأكاديمي مطلوب ما لم يُعفَ منه، دون طبع أي درجة دنيا، والإعفاء بدرجة ٦٥٠ فأعلى في قسم القراءة والكتابة في سات أو ٣٠ فأعلى في قسمي الإنجليزية والقراءة في أكت معًا."
    }
   }
  ]
