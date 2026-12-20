@@ -1,8 +1,38 @@
 {
  "version": 1,
- "checked": "2026-12-16",
+ "checked": "2026-12-20",
  "note": "Dated entries are verified against the employer's own page on the date shown. Month entries are the month to watch and never a promised deadline.",
  "items": [
+  {
+   "id": "qf-mehnaty-close",
+   "ct": "qa",
+   "kind": "closes",
+   "date": "2026-12-21",
+   "page": "internships.html",
+   "en": {
+    "t": "Qatar Foundation Mehnaty places close",
+    "b": "The Qatar Foundation internships portal, read on 20 December 2026, listed two Mehnaty places, both titled facilities management assistant for women at the female student housing, and each printed a deadline to apply of 21 December 2026. The portal prints a payment rate of 50 riyals an hour, up to 20 hours a week during the semester, and a grade point average of 2.5 or higher. It prints no nationality or residence rule against Mehnaty, and applications go through the posting itself."
+   },
+   "ar": {
+    "t": "إغلاق مقاعد مهنتي في مؤسسة قطر",
+    "b": "بوابة التدريب في مؤسسة قطر، المقروءة في ٢٠ ديسمبر ٢٠٢٦، أدرجت مقعدين ضمن برنامج مهنتي، كلاهما بعنوان مساعد إدارة مرافق للإناث في سكن الطالبات، وطبع كل منهما موعدًا للتقديم في ٢١ ديسمبر ٢٠٢٦. وتطبع البوابة أجرًا قدره ٥٠ ريالًا للساعة، وحتى ٢٠ ساعة أسبوعيًا خلال الفصل الدراسي، ومعدلًا تراكميًا ٢٫٥ فأعلى. ولا تطبع قاعدة جنسية أو إقامة مقابل مهنتي، ويجري التقديم عبر الإعلان نفسه."
+   }
+  },
+  {
+   "id": "qr-gdp-close",
+   "ct": "qa",
+   "kind": "closes",
+   "date": "2026-12-31",
+   "page": "internships.html",
+   "en": {
+    "t": "Qatar Airways graduate development program closes",
+    "b": "The posting was read on 20 December 2026 and prints a closing date of 31 December 2026, with a working apply control that opens the application form. It is titled for Qatari nationals only and is based in Doha. The program page prints an age range of 20 to 28, a bachelor's degree or equivalent, and an overall grade point average of 2.5 or above, while the posting prints no grade point average figure at all."
+   },
+   "ar": {
+    "t": "إغلاق برنامج تطوير الخريجين في الخطوط الجوية القطرية",
+    "b": "قُرئ الإعلان في ٢٠ ديسمبر ٢٠٢٦ وهو يطبع موعد إغلاق في ٣١ ديسمبر ٢٠٢٦، مع زر تقديم عامل يفتح نموذج الطلب. وعنوانه للقطريين فقط ومقره الدوحة. وتطبع صفحة البرنامج فئة عمرية من ٢٠ إلى ٢٨ عامًا، ودرجة البكالوريوس أو ما يعادلها، ومعدلًا تراكميًا عامًا ٢٫٥ فأعلى، بينما لا يطبع الإعلان أي رقم للمعدل التراكمي."
+   }
+  },
   {
    "id": "turkiye-burslari",
    "ct": "all",
@@ -256,21 +286,6 @@
    "ar": {
     "t": "٣ نوافذ منح تستحق المتابعة في نوفمبر",
     "b": "هذه مواعيد الدورة الماضية بوصفها الشهر الذي يُتابع. افتح الدليل وتأكد من مواعيد هذا العام."
-   }
-  },
-  {
-   "id": "paaet-sem2-close",
-   "ct": "kw",
-   "kind": "closes",
-   "date": "2026-12-19",
-   "page": "entry.html",
-   "en": {
-    "t": "PAAET second semester applications close",
-    "b": "The Public Authority for Applied Education and Training prints an application window for the second semester of 2026 to 2027 on its own admission page, open from Sunday 13 December and closing Saturday 19 December 2026, read on 16 December 2026. The percentages and specializations are published as two separate documents, one for male and one for female applicants, as scanned tables, so read them at the source. The published percentages are application thresholds and not final cut offs, and the authority prints no percentage on the page itself."
-   },
-   "ar": {
-    "t": "إغلاق التقديم للفصل الثاني في الهيئة العامة للتعليم التطبيقي والتدريب",
-    "b": "تطبع الهيئة العامة للتعليم التطبيقي والتدريب على صفحة القبول لديها نافذة تقديم للفصل الثاني من ٢٠٢٦ إلى ٢٠٢٧، تفتح الأحد ١٣ ديسمبر وتغلق السبت ١٩ ديسمبر ٢٠٢٦، وقُرئت في ١٦ ديسمبر ٢٠٢٦. والنسب والتخصصات منشورة في وثيقتين منفصلتين، واحدة للبنين وأخرى للبنات، كجداول ممسوحة، فاقرأها من المصدر. والنسب المنشورة نسب تقديم لا حدود قبول نهائية، ولا تطبع الهيئة أي نسبة على الصفحة نفسها."
    }
   },
   {
