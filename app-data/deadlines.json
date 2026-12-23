@@ -1,23 +1,8 @@
 {
  "version": 1,
- "checked": "2026-12-20",
+ "checked": "2026-12-23",
  "note": "Dated entries are verified against the employer's own page on the date shown. Month entries are the month to watch and never a promised deadline.",
  "items": [
-  {
-   "id": "qf-mehnaty-close",
-   "ct": "qa",
-   "kind": "closes",
-   "date": "2026-12-21",
-   "page": "internships.html",
-   "en": {
-    "t": "Qatar Foundation Mehnaty places close",
-    "b": "The Qatar Foundation internships portal, read on 20 December 2026, listed two Mehnaty places, both titled facilities management assistant for women at the female student housing, and each printed a deadline to apply of 21 December 2026. The portal prints a payment rate of 50 riyals an hour, up to 20 hours a week during the semester, and a grade point average of 2.5 or higher. It prints no nationality or residence rule against Mehnaty, and applications go through the posting itself."
-   },
-   "ar": {
-    "t": "إغلاق مقاعد مهنتي في مؤسسة قطر",
-    "b": "بوابة التدريب في مؤسسة قطر، المقروءة في ٢٠ ديسمبر ٢٠٢٦، أدرجت مقعدين ضمن برنامج مهنتي، كلاهما بعنوان مساعد إدارة مرافق للإناث في سكن الطالبات، وطبع كل منهما موعدًا للتقديم في ٢١ ديسمبر ٢٠٢٦. وتطبع البوابة أجرًا قدره ٥٠ ريالًا للساعة، وحتى ٢٠ ساعة أسبوعيًا خلال الفصل الدراسي، ومعدلًا تراكميًا ٢٫٥ فأعلى. ولا تطبع قاعدة جنسية أو إقامة مقابل مهنتي، ويجري التقديم عبر الإعلان نفسه."
-   }
-  },
   {
    "id": "qr-gdp-close",
    "ct": "qa",
@@ -82,15 +67,15 @@
    "id": "hungaricum",
    "ct": "bh,ae,om",
    "kind": "closes",
-   "date": "2027-01-15",
+   "date": "2027-02-01",
    "page": "scholarships.html",
    "en": {
     "t": "Stipendium Hungaricum closes",
-    "b": "Open to Bahrain, UAE and Oman nationals only among the Gulf states. The application timeline read on 15 December 2026 prints 15 January 2027 for submitting the application for the 2027 to 2028 year."
+    "b": "Open to Bahrain, UAE and Oman nationals only among the Gulf states. The online application system, read on 23 December 2026, prints 1 February 2027 at 14:00 Central European Time, extended by a notice of 22 December 2026 from the 15 January 2027 that the call for applications still prints. Submit by 15 January to be safe, and remember that your sending partner must nominate you."
    },
    "ar": {
     "t": "إغلاق منحة هنغاريا",
-    "b": "متاحة لمواطني البحرين والإمارات وعُمان فقط بين دول الخليج. ويطبع الجدول الزمني للتقديم، المقروء في ١٥ ديسمبر ٢٠٢٦، تاريخ ١٥ يناير ٢٠٢٧ لتقديم الطلب لعام ٢٠٢٧ إلى ٢٠٢٨."
+    "b": "متاحة لمواطني البحرين والإمارات وعُمان فقط بين دول الخليج. ويطبع نظام التقديم الإلكتروني، المقروء في ٢٣ ديسمبر ٢٠٢٦، تاريخ ١ فبراير ٢٠٢٧ الساعة ١٤:٠٠ بتوقيت وسط أوروبا، بعد تمديد أُعلن في ٢٢ ديسمبر ٢٠٢٦ من ١٥ يناير ٢٠٢٧ التي ما زالت دعوة التقديم تطبعها. فقدّم قبل ١٥ يناير احتياطًا، وتذكر أن على الجهة الشريكة المرسِلة أن ترشحك."
    }
   },
   {
