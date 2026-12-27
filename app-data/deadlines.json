@@ -1,6 +1,6 @@
 {
  "version": 1,
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "note": "Dated entries are verified against the employer's own page on the date shown. Month entries are the month to watch and never a promised deadline.",
  "items": [
   {
@@ -11,11 +11,11 @@
    "page": "internships.html",
    "en": {
     "t": "Qatar Airways graduate development program closes",
-    "b": "The posting was read on 20 December 2026 and prints a closing date of 31 December 2026, with a working apply control that opens the application form. It is titled for Qatari nationals only and is based in Doha. The program page prints an age range of 20 to 28, a bachelor's degree or equivalent, and an overall grade point average of 2.5 or above, while the posting prints no grade point average figure at all."
+    "b": "The posting was read again on 27 December 2026 and prints a closing date of 31 December 2026, with a working apply control that opens the application form. It is titled for Qatari nationals only and is based in Doha. An older posting for the same program is still reachable and prints a closing date in March 2026, so read the date on the posting you open."
    },
    "ar": {
     "t": "إغلاق برنامج تطوير الخريجين في الخطوط الجوية القطرية",
-    "b": "قُرئ الإعلان في ٢٠ ديسمبر ٢٠٢٦ وهو يطبع موعد إغلاق في ٣١ ديسمبر ٢٠٢٦، مع زر تقديم عامل يفتح نموذج الطلب. وعنوانه للقطريين فقط ومقره الدوحة. وتطبع صفحة البرنامج فئة عمرية من ٢٠ إلى ٢٨ عامًا، ودرجة البكالوريوس أو ما يعادلها، ومعدلًا تراكميًا عامًا ٢٫٥ فأعلى، بينما لا يطبع الإعلان أي رقم للمعدل التراكمي."
+    "b": "قُرئ الإعلان مجددًا في ٢٧ ديسمبر ٢٠٢٦ وهو يطبع موعد إغلاق في ٣١ ديسمبر ٢٠٢٦، مع زر تقديم عامل يفتح نموذج الطلب. وعنوانه للقطريين فقط ومقره الدوحة. ولا يزال إعلان أقدم للبرنامج نفسه قابلًا للوصول ويطبع موعد إغلاق في مارس ٢٠٢٦، فاقرأ التاريخ على الإعلان الذي تفتحه."
    }
   },
   {
@@ -82,15 +82,15 @@
    "id": "qstp-winter-open",
    "ct": "qa",
    "kind": "opens",
-   "date": "2027-01-29",
+   "date": "2027-02-07",
    "page": "internships.html",
    "en": {
-    "t": "QSTP winter internship cycle begins",
-    "b": "The winter cycle runs from 29 January to 21 April. Seniors and recent graduates enrolled at a university in Qatar. The page prints an application period of 4 to 18 September with no year against it, so confirm the window before the cycle starts."
+    "t": "QSTP internship applications open",
+    "b": "The page, read on 27 December 2026, prints an application period of 7 to 21 February 2027, a spring cycle running 29 March to 28 June 2027 and a fall cycle running 17 October 2027 to 20 January 2028. Its apply controls currently print that applications are closed. It asks for current seniors or graduates of the past two years enrolled at a local university in Qatar, and prints no nationality rule."
    },
    "ar": {
-    "t": "بداية دورة الشتاء لتدريب واحة العلوم والتقنية",
-    "b": "تمتد دورة الشتاء من ٢٩ يناير إلى ٢١ أبريل. وهي لطلبة السنة الأخيرة والخريجين الجدد المنتظمين في جامعة في قطر. وتطبع الصفحة فترة تقديم من ٤ إلى ١٨ سبتمبر دون سنة مقابلها، فتأكد من الفترة قبل بداية الدورة."
+    "t": "فتح التقديم لتدريب واحة قطر للعلوم والتكنولوجيا",
+    "b": "تطبع الصفحة، التي قُرئت في ٢٧ ديسمبر ٢٠٢٦، فترة تقديم من ٧ إلى ٢١ فبراير ٢٠٢٧، ودورة ربيع من ٢٩ مارس إلى ٢٨ يونيو ٢٠٢٧، ودورة خريف من ١٧ أكتوبر ٢٠٢٧ إلى ٢٠ يناير ٢٠٢٨. وتطبع أزرار التقديم فيها حالياً أن التقديم مغلق. وهي تطلب طلبة السنة الأخيرة أو خريجي العامين الماضيين المنتظمين في جامعة محلية في قطر، ولا تطبع أي شرط جنسية."
    }
   },
   {
@@ -286,6 +286,36 @@
    "ar": {
     "t": "موعد تقديم برنامج الست سنوات في وايل كورنيل للطب في قطر",
     "b": "يطبع الجدول الزمني للبرنامج، المقروء في ١٦ ديسمبر ٢٠٢٦، أن الطلبات يجب أن تصل بحلول ١٥ فبراير ٢٠٢٧. وسات أو أكت مطلوب، وتذكر الجامعة أنها لا تستخدم حدودًا دنيا للدرجات كفواصل قاطعة عند الفرز. وآخر موعد لاختبار أكت مطبوع في جدول الحرم الجامعي قبل الموعد النهائي هو ٢٦ يناير ٢٠٢٧، ويغلق التسجيل له في ٢١ يناير ٢٠٢٧ عند الساعة ١٢:٠٠ ظهرًا. وتوفل أو آيلتس الأكاديمي مطلوب ما لم يُعفَ منه، دون طبع أي درجة دنيا، والإعفاء بدرجة ٦٥٠ فأعلى في قسم القراءة والكتابة في سات أو ٣٠ فأعلى في قسمي الإنجليزية والقراءة في أكت معًا."
+   }
+  },
+  {
+   "id": "mbzuai-ugrip-open",
+   "ct": "ae",
+   "kind": "opens",
+   "date": "2027-01-01",
+   "page": "internships.html",
+   "en": {
+    "t": "MBZUAI undergraduate research internship opens",
+    "b": "The page, read on 27 December 2026, prints that applications open on 1 January 2027 at 08:00 Gulf time and close on 28 February 2027, for a four week fully funded residency in Abu Dhabi from 7 June to 2 July 2027. It prints that the summer 2027 cycle is open to all nationalities, and asks for the penultimate year of a science, technology, engineering or mathematics related degree with a cumulative grade point average of 3.5 on a 4.0 scale."
+   },
+   "ar": {
+    "t": "فتح التقديم لتدريب البحث الجامعي في جامعة محمد بن زايد للذكاء الاصطناعي",
+    "b": "تطبع الصفحة، التي قُرئت في ٢٧ ديسمبر ٢٠٢٦، أن باب التقديم يفتح في ١ يناير ٢٠٢٧ الساعة ٠٨:٠٠ بتوقيت الخليج ويغلق في ٢٨ فبراير ٢٠٢٧، لإقامة بحثية ممولة بالكامل مدتها أربعة أسابيع في أبوظبي من ٧ يونيو إلى ٢ يوليو ٢٠٢٧. وتطبع أن دورة صيف ٢٠٢٧ مفتوحة لجميع الجنسيات، وتطلب السنة قبل الأخيرة من درجة في مجال متصل بالعلوم أو التكنولوجيا أو الهندسة أو الرياضيات بمعدل تراكمي ٣٫٥ من ٤٫٠."
+   }
+  },
+  {
+   "id": "freshfields-emirati-open",
+   "ct": "ae",
+   "kind": "opens",
+   "date": "2027-01-04",
+   "page": "internships.html",
+   "en": {
+    "t": "Freshfields Emirati internship opens",
+    "b": "The page, read on 27 December 2026, prints that applications open on Monday 4 January 2027 and close on Friday 29 January 2027, with interviews in February 2027 and offers in March 2027. It asks for a UAE national holding a UAE passport and an Emirates ID, a final year law student or recent graduate, available for an in person program of up to four weeks in Abu Dhabi or Dubai paid at 1,000 dirhams a week. The application link appears only during the window."
+   },
+   "ar": {
+    "t": "فتح التقديم لتدريب فريشفيلدز للمواطنين الإماراتيين",
+    "b": "تطبع الصفحة، التي قُرئت في ٢٧ ديسمبر ٢٠٢٦، أن باب التقديم يفتح يوم الاثنين ٤ يناير ٢٠٢٧ ويغلق يوم الجمعة ٢٩ يناير ٢٠٢٧، مع المقابلات في فبراير ٢٠٢٧ والعروض في مارس ٢٠٢٧. وتطلب مواطنًا إماراتيًا يحمل جواز سفر إماراتيًا وهوية إماراتية، من طلبة القانون في السنة الأخيرة أو الخريجين الجدد، يتفرغ لبرنامج حضوري مدته تصل إلى أربعة أسابيع في أبوظبي أو دبي بأجر ١٠٠٠ درهم في الأسبوع. ولا يظهر رابط التقديم إلا خلال فترة التقديم."
    }
   }
  ]
